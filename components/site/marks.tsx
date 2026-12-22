@@ -21,3 +21,8 @@ export function Frameworks({ boxed }: { boxed?: boolean }) {
     </ul>
   )
 }
+
+/** The same list as one wide row, for the front page. */
+export function FrameworkRow() {
+  return <ul className="fw-row">{frameworks.map((name) => <li key={name} data-on={name === 'React' || undefined}><svg width={40} height={40} viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d={logos[name]} /></svg><b>{name}</b><small>{name === 'React' ? 'Available' : 'Soon'}</small></li>)}</ul>
+}

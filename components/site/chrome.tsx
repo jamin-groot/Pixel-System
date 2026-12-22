@@ -45,8 +45,8 @@ const Brand = () => <Link href="/" className="brand"><Sprite name="duck" scale={
 export function Header() {
   const path = usePathname()
   const drawer = useRef<HTMLDialogElement>(null)
-  const guide = pages.find((p) => href(p.slug) === path)?.group === 'Get started'
-  const links: [string, string, boolean][] = [['Docs', '/', guide && path !== '/docs/ai'], ['Components', '/docs/button', !guide], ['For AI', '/docs/ai', path === '/docs/ai'], ['Example app', '/example', false]]
+  const group = pages.find((p) => href(p.slug) === path)?.group, guide = group === 'Get started'
+  const links: [string, string, boolean][] = [['Docs', '/docs', guide && path !== '/docs/ai'], ['Components', '/docs/button', !!group && !guide], ['For AI', '/docs/ai', path === '/docs/ai'], ['Example app', '/example', false]]
   const shut = () => drawer.current?.close()
   return (
     <header className="top">

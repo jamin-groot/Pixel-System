@@ -1,9 +1,9 @@
 # Pixel-System
 
-Quiet pages, loud pixels. Pixel-art React components for building dashboards and apps, the docs site that explains them, and an example app at `/example` built only from the parts.
+Quiet pages, loud pixels. Pixel-art React components for building dashboards and apps, the website and docs that explain them, and an example app at `/example` built only from the parts.
 
 - **Components** are in `components/pixel/`. They have no dependencies beyond React: copy the folder into your project and import `pixel.css` once.
-- **Docs** are a static Next.js site. Page content lives in `lib/docs.ts`, and every live demo is its own file in `demos/`.
+- **The website** is a static Next.js site: the front page is `app/(home)/`, and the docs start at `/docs`. Page content lives in `lib/docs.ts`, and every live demo is its own file in `demos/`.
 
 ## Install the components
 

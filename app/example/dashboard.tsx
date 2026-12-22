@@ -45,7 +45,7 @@ export function Dashboard() {
       <AppShell brand={<><Sprite name="burger" scale={2} />Burger Bay</>} title={<h1>{place}</h1>}
         nav={[
           { items: ([['Overview', 'home'], ['Orders', 'box'], ['Settings', 'settings']] as const).map(([label, icon]) => ({ label, icon, current: place === label, count: label === 'Orders' ? open : undefined, onSelect: () => setPlace(label) })) },
-          { label: 'Pixel-System', items: [{ label: 'Back to the docs', icon: 'left', href: '/' }] },
+          { label: 'Pixel-System', items: [{ label: 'Back to the docs', icon: 'left', href: '/docs' }] },
         ]}
         linkAs={Link}
         actions={<><ThemeToggle /><Button size="xs" icon={<Icon name="plus" scale={1} />} onClick={() => setAdding(true)}>New order</Button></>}

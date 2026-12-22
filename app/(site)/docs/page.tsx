@@ -4,7 +4,8 @@ import { Page } from '@/components/site/page'
 import { PlayButton, Stage } from '@/components/site/stage'
 import { docs } from '@/lib/docs'
 
-export default function Home() {
+export const metadata = { title: 'Introduction' }
+export default function Introduction() {
   return (
     <Page slug="" title="Introduction" summary="Pixel-art React components for building real dashboards and apps. The page stays calm, and the controls come alive." toc={[['components', 'Components'], ['how', 'How it works'], ['build', 'Building an app'], ['rule', 'The one rule']]}
       actions={<><Link className="chip step" href="/example"><Icon name="chart" scale={1} />Open the example app</Link><Link className="chip step" href="/docs/installation"><Icon name="download" scale={1} />Install</Link></>}>

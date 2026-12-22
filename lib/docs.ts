@@ -177,7 +177,7 @@ export const docs = groups.flatMap((g) => listed.filter((d) => d.group === g))
 
 export const guides: { slug: string; title: string; fresh?: boolean }[] = [{ slug: '', title: 'Introduction' }, { slug: 'installation', title: 'Installation' }, { slug: 'building', title: 'Building a screen' }, { slug: 'style', title: 'Style' }, { slug: 'colour', title: 'Colour', fresh: true }, { slug: 'motion', title: 'Motion', fresh: true }, { slug: 'touch', title: 'Touch and phones', fresh: true }, { slug: 'icons', title: 'Icons', fresh: true }, { slug: 'sprites', title: 'Sprites' }, { slug: 'ai', title: 'For AI agents' }, { slug: 'changelog', title: 'Changelog' }]
 export const pages: { slug: string; title: string; group: string; fresh?: boolean }[] = [...guides.map((g) => ({ ...g, group: 'Get started' })), ...docs]
-export const href = (slug: string) => (slug ? `/docs/${slug}` : '/')
+export const href = (slug: string) => (slug ? `/docs/${slug}` : '/docs')
 
 export function markdown(d: Doc, demo: (name: string) => string) {
   const list = (a: string[]) => a.map((x) => `- ${x}`).join('\n')
