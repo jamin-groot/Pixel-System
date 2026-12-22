@@ -5,7 +5,7 @@ const row = { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 28 }}>
+    <div style={{ display: 'grid', gap: 24 }}>
       <div style={row}>
         <Button tone="cobalt">Cobalt</Button>
         <Button tone="leaf">Leaf</Button>

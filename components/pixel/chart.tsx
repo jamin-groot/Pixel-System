@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { axis, pixelLine } from './raster'
 
 export type ChartProps = {
@@ -15,10 +15,10 @@ export type ChartProps = {
   height?: number
 }
 
-const P = 3, TOP = 10, FOOT = 28
+const P = 3, TOP = 8, FOOT = 28, GAP = 8
 const paint = (i: number) => `var(--px-chart-${i + 1})`
 
-function Frame({ label, data, series, format = String, formatAxis = format, height = 260, line, draw }: ChartProps & { line: boolean; draw: (o: { w: number; h: number; top: number; now: number | null }) => ReactNode }) {
+function Frame({ label, data, series, format = String, formatAxis = format, height = 260, line, half = () => 0, draw }: ChartProps & { line: boolean; half?: (slot: number) => number; draw: (o: { w: number; h: number; top: number; now: number | null }) => ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(640)
   const [now, setNow] = useState<number | null>(null)
@@ -29,12 +29,24 @@ function Frame({ label, data, series, format = String, formatAxis = format, heig
   }, [])
 
   const { top, ticks } = axis(Math.max(...data.flatMap((d) => d.values)))
-  const left = Math.max(...ticks.map((t) => formatAxis(t).length)) * 7 + 12
+  const left = Math.max(...ticks.map((t) => formatAxis(t).length)) * 7 + 8
   const w = Math.floor((width - left) / P) * P, h = Math.floor((height - TOP - FOOT) / P) * P
   const n = data.length
   const middle = (i: number) => (line ? (n > 1 ? (i / (n - 1)) * (w - P) + P / 2 : w / 2) : ((i + 0.5) * w) / n)
   const every = Math.ceil(n / Math.max(2, Math.floor(w / (Math.max(...data.map((d) => d.label.length)) * 7 + (line ? 32 : 16)))))
   const at = now === null ? null : data[Math.min(now, n - 1)]
+
+  // The tip sits centred above its bar. With no room above, or on a line chart, it sits beside.
+  const tip = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = tip.current
+    if (!el || !at || now === null) return
+    const x = left + middle(Math.min(now, n - 1)), y = TOP + h - (Math.max(...at.values) / top) * h
+    const { offsetWidth: tw, offsetHeight: th } = el, over = !line && y - th - GAP >= 0
+    const aside = line ? GAP : half(w / n) + GAP, room = x + aside + tw <= width
+    const tx = over ? Math.max(0, Math.min(width - tw, x - tw / 2)) : room ? x + aside : Math.max(0, x - aside - tw)
+    el.style.transform = `translate(${Math.round(tx)}px, ${Math.round(over ? y - th - GAP : line ? TOP : Math.max(0, y))}px)`
+  })
 
   function onMove(e: PointerEvent) {
     const x = e.clientX - box.current!.getBoundingClientRect().left - left
@@ -54,16 +66,16 @@ function Frame({ label, data, series, format = String, formatAxis = format, heig
         onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setNow(null)} onKeyDown={onKeyDown} onBlur={() => setNow(null)}>
         <svg width={width} height={height} aria-hidden>
           <g transform={`translate(${left} ${TOP})`}>
-            {ticks.map((t) => { const y = Math.round(h - (t / top) * h); return <g key={t}><path className="px-grid" d={`M0 ${y + 0.5}H${w}`} /><text x={-10} y={y + 4} textAnchor="end">{formatAxis(t)}</text></g> })}
-            {data.map((d, i) => i % every === 0 && <text key={i} x={middle(i)} y={h + 22} textAnchor={line && i === 0 ? 'start' : line && i === n - 1 ? 'end' : 'middle'}>{d.label}</text>)}
+            {ticks.map((t) => { const y = Math.round(h - (t / top) * h); return <g key={t}><path className="px-grid" d={`M0 ${y + 0.5}H${w}`} /><text x={-8} y={y + 4} textAnchor="end">{formatAxis(t)}</text></g> })}
+            {data.map((d, i) => i % every === 0 && <text key={i} x={middle(i)} y={h + 20} textAnchor={line && i === 0 ? 'start' : line && i === n - 1 ? 'end' : 'middle'}>{d.label}</text>)}
             {line && now !== null && <path className="px-cross" d={`M${Math.round(middle(now)) + 0.5} 0V${h}`} />}
             {draw({ w, h, top, now })}
           </g>
         </svg>
         {at && (
-          <div className="px-chart-tip" style={{ left: left + middle(Math.min(now!, n - 1)), transform: middle(now!) > w / 2 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)' }}>
+          <div ref={tip} className="px-chart-tip" style={{ left: 0, top: 0 }}>
             <span>{at.label}</span>
-            {series.map((s, i) => <div key={s}><i style={{ background: paint(i) }} /><b>{format(at.values[i])}</b>{series.length > 1 && <span>{s}</span>}</div>)}
+            {series.map((s, i) => <div key={s}>{series.length > 1 && <><i style={{ background: paint(i) }} /><span>{s}</span></>}<b>{format(at.values[i])}</b></div>)}
           </div>
         )}
         <span className="px-hidden" aria-live="polite">{at && `${at.label}: ${series.map((s, i) => `${s} ${format(at.values[i])}`).join(', ')}`}</span>
@@ -95,12 +107,13 @@ export function LineChart(props: ChartProps) {
 
 export function BarChart(props: ChartProps) {
   const { data, series } = props
-  return <Frame {...props} line={false} draw={({ w, h, top, now }) => {
+  const thick = (slot: number) => Math.max(3, Math.min(24, Math.floor((slot * 0.7) / series.length) - 2))
+  return <Frame {...props} line={false} half={(slot) => ((thick(slot) + 2) * series.length - 2) / 2} draw={({ w, h, top, now }) => {
     const slot = w / data.length, many = series.length
-    const bar = Math.max(3, Math.min(24, Math.floor((slot * 0.7) / many) - 2))
-    return data.map((d, i) => <g key={i} opacity={now === null || now === i ? 1 : 0.45}>{d.values.map((v, j) => {
+    const bar = thick(slot)
+    return data.map((d, i) => <g key={i}>{d.values.map((v, j) => {
       const tall = Math.round((v / top) * h), x = Math.round((i + 0.5) * slot - ((bar + 2) * many - 2) / 2 + j * (bar + 2)), c = bar > 9 && tall > 6 ? P : 0
-      return tall > 0 && <path key={j} fill={paint(j)} shapeRendering="crispEdges" d={`M${x} ${h}V${h - tall + c}h${c}v${-c}h${bar - 2 * c}v${c}h${c}V${h}z`} />
+      return tall > 0 && <path key={j} fill={now === null || now === i ? paint(j) : `color-mix(in srgb, ${paint(j)} 45%, var(--px-surface))`} shapeRendering="crispEdges" d={`M${x} ${h}V${h - tall + c}h${c}v${-c}h${bar - 2 * c}v${c}h${c}V${h}z`} />
     })}</g>)
   }} />
 }

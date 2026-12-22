@@ -11,7 +11,7 @@ export default function Demo() {
       <AppShell brand={<><Sprite name="burger" scale={2} />Burger Bay</>} title={at}
         nav={[{ items: places.map(([label, icon]) => ({ label, icon, current: label === at, count: label === 'Orders' ? 4 : undefined, onSelect: () => setAt(label) })) }]}
         actions={<Button size="xs" icon={<Icon name="plus" scale={1} />}>New order</Button>}
-        footer={<div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Avatar name="Ada Moss" />Ada Moss</div>}>
+        footer={<div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><Avatar name="Ada Moss" />Ada Moss</div>}>
         <Card><Stat label={`${at} today`} value="128" change={6.4} versus="on yesterday" trend={[3, 5, 4, 6, 5, 8, 7, 9]} /></Card>
       </AppShell>
     </div>

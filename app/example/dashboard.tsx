@@ -89,7 +89,7 @@ function Overview({ orders, columns, onAll }: { orders: Order[]; columns: Column
       </div>
       <div className="ex-charts">
         <Card title="Revenue per day" note="Online and at the counter"><LineChart label="Revenue per day, online and at the counter" series={['Online', 'Counter']} data={now.map((d) => ({ label: d.label, values: [d.online, d.counter] }))} format={pounds} /></Card>
-        <Card title="Orders by weekday" note="Average per day"><BarChart label="Average orders by weekday" series={['Orders']} data={weekdays} height={287} /></Card>
+        <Card title="Orders by weekday" note="Average per day"><BarChart label="Average orders by weekday" series={['Orders']} data={weekdays} height={292} /></Card>
       </div>
       <Card title="Latest orders" note="21 December" action={<Button size="xs" tone="paper" onClick={onAll}>See all</Button>} flush><Table label="Latest orders" columns={columns} rows={orders.slice(0, 6)} rowKey={(o) => o.id} /></Card>
     </>
@@ -104,7 +104,7 @@ function Orders({ orders, columns }: { orders: Order[]; columns: Column<Order>[]
   return (
     <>
       <div className="ex-filters">
-        <Input label="Search orders" hideLabel icon="search" type="search" placeholder="Name, item or number" value={find} onChange={(e) => setFind(e.target.value)} />
+        <Input label="Search orders" hideLabel icon="search" type="search" placeholder="Search orders" value={find} onChange={(e) => setFind(e.target.value)} />
         <Select label="Status" hideLabel value={status} onChange={(e) => setStatus(e.target.value)} options={['All', 'Waiting', 'Cooking', 'Delivered', 'Cancelled'].map((s) => ({ value: s, label: s === 'All' ? 'All statuses' : s }))} />
       </div>
       <Card flush><Table key={`${q} ${status}`} label="All orders" columns={columns} rows={rows} rowKey={(o) => o.id} pageSize={10} empty={<Empty title="No orders match" action={<Button size="xs" tone="paper" onClick={() => { setFind(''); setStatus('All') }}>Clear filters</Button>}>Try another name or status.</Empty>} /></Card>
