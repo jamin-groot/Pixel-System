@@ -1,0 +1,9 @@
+/* Layout only. Everything visible comes from the components. */
+.ex { display: grid; gap: 16px; max-width: 1240px; margin: auto; }
+.ex-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; color: var(--px-muted); font-size: 13px; }
+.ex-filters .px-field { flex: 0 1 260px; } .ex-filters .px-field + .px-field { flex-basis: 180px; }
+.ex-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.ex-charts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 16px; }
+.ex-form { display: grid; gap: 16px; max-width: 560px; } .ex-fields { display: grid; gap: 20px; }
+.ex-who { display: flex; align-items: center; gap: 10px; } .ex-who small { display: block; color: var(--px-muted); font-size: 12px; }
+@media (max-width: 1080px) { .ex-charts { grid-template-columns: minmax(0, 1fr); } }
