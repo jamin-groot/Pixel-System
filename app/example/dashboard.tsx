@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
-import { Alert, AppShell, Avatar, Badge, BarChart, Button, Card, Dialog, Empty, Icon, Input, LineChart, Menu, Segmented, Select, Slider, Sprite, Stat, Switch, Table, Textarea, Toast, type Column } from '@/components/pixel'
+import { Alert, AppShell, Avatar, Badge, BarChart, Button, Card, DateRange, Dialog, Empty, Icon, Input, LineChart, Menu, Select, Slider, Sprite, Stat, Switch, Table, Textarea, Toast, type Column, type Range } from '@/components/pixel'
 import { ThemeToggle } from '@/components/site/chrome'
 import { days, firstOrders, items, price, type Order, type Status } from './data'
 import './example.css'
@@ -70,21 +70,24 @@ export function Dashboard() {
 }
 
 function Overview({ orders, columns, onAll }: { orders: Order[]; columns: Column<Order>[]; onAll: () => void }) {
-  const [period, setPeriod] = useState('30')
-  const n = +period, now = days.slice(-n), before = days.slice(-2 * n, -n), versus = `on the ${n} days before`
+  // Half the sample is kept back, so every period has one before it to compare with.
+  const min = days[days.length / 2].date, max = days.at(-1)!.date
+  const [period, setPeriod] = useState<Range>({ from: days.at(-30)!.date, to: max })
+  const start = days.findIndex((d) => d.date === period.from), end = days.findIndex((d) => d.date === period.to) + 1
+  const n = end - start, now = days.slice(start, end), before = days.slice(start - n, start), versus = n === 1 ? 'on the day before' : `on the ${n} days before`
   const money = (d: (typeof days)[number]) => d.online + d.counter
   const total = sum(now.map(money)), count = sum(now.map((d) => d.orders)), oldTotal = sum(before.map(money)), oldCount = sum(before.map((d) => d.orders))
   const refunds = sum(now.map((d) => d.refunds)), oldRefunds = sum(before.map((d) => d.refunds))
   const bins = Array.from({ length: Math.min(n, 12) }, (_, i) => now.slice(Math.floor((i * n) / Math.min(n, 12)), Math.floor(((i + 1) * n) / Math.min(n, 12))))
-  const trend = (of: (d: (typeof days)[number]) => number) => bins.map((b) => sum(b.map(of)) / b.length)
+  const trend = (of: (d: (typeof days)[number]) => number) => (n > 1 ? bins.map((b) => sum(b.map(of)) / b.length) : undefined)
   const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => { const d = now.filter((x) => x.weekday === (i + 1) % 7); return { label, values: [Math.round(sum(d.map((x) => x.orders)) / (d.length || 1))] } })
   return (
     <>
-      <div className="ex-filters"><Segmented label="Period" value={period} onValueChange={setPeriod} options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: '90', label: '90 days' }]} /><span>{now[0].label} to {now.at(-1)!.label}. Sample data.</span></div>
+      <div className="ex-filters"><DateRange label="Period" hideLabel value={period} onValueChange={(r) => setPeriod(r ?? { from: min, to: max })} min={min} max={max} today={max} locale="en-GB" /><span>Sample data, up to 21 December.</span></div>
       <div className="ex-stats">
         <Card><Stat label="Revenue" value={pounds(total)} change={change(total, oldTotal)} versus={versus} trend={trend(money)} /></Card>
         <Card><Stat label="Orders" value={count.toLocaleString('en-GB')} change={change(count, oldCount)} versus={versus} trend={trend((d) => d.orders)} /></Card>
-        <Card><Stat label="Average order" value={exact(total / count)} change={change(total / count, oldTotal / oldCount)} versus={versus} trend={bins.map((b) => sum(b.map(money)) / sum(b.map((d) => d.orders)))} /></Card>
+        <Card><Stat label="Average order" value={exact(total / count)} change={change(total / count, oldTotal / oldCount)} versus={versus} trend={n > 1 ? bins.map((b) => sum(b.map(money)) / sum(b.map((d) => d.orders))) : undefined} /></Card>
         <Card><Stat label="Refunds" value={refunds} change={change(refunds, oldRefunds)} versus={versus} good="down" /></Card>
       </div>
       <div className="ex-charts">

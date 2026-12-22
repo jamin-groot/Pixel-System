@@ -31,7 +31,8 @@ import accordion from './accordion'
 import radioGroup from './radio-group'
 import combobox from './combobox'
 import dateField from './date-field'
+import dateRange from './date-range'
 
 export const demos: Record<string, ComponentType> = { button, 'button-props': buttonProps, 'button-async': buttonAsync, checkbox, switch: switchDemo, slider, progress, hearts, tabs, toast,
   'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty,
-  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField }
+  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange }

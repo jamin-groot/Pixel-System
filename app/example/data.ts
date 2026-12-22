@@ -13,7 +13,7 @@ export const days = Array.from({ length: 180 }, (_, i) => {
   const busy = [1.15, 0.7, 0.75, 0.85, 0.95, 1.35, 1.5][weekday] * (0.8 + i / 450)
   const online = Math.round(34 * busy * (0.8 + roll() * 0.4)), counter = Math.round(26 * busy * (0.8 + roll() * 0.4))
   const spend = 14 + roll() * 4
-  return { label: short(t), weekday, orders: online + counter, online: Math.round(online * spend), counter: Math.round(counter * spend * 0.85), refunds: roll() < 0.3 ? 1 + Math.floor(roll() * 2) : 0 }
+  return { date: new Date(t).toISOString().slice(0, 10), label: short(t), weekday, orders: online + counter, online: Math.round(online * spend), counter: Math.round(counter * spend * 0.85), refunds: roll() < 0.3 ? 1 + Math.floor(roll() * 2) : 0 }
 })
 
 const names = ['Ines Vale', 'Tom Hale', 'Mina Roy', 'Owen Birch', 'Sara Lind', 'Joe Marsh', 'Lena Fox', 'Raj Patel', 'Amy Stone', 'Kofi Mensah', 'Nora Quinn', 'Luis Prado']
