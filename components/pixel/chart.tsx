@@ -45,6 +45,7 @@ function Frame({ label, data, series, format = String, formatAxis = format, heig
     const { offsetWidth: tw, offsetHeight: th } = el, over = !line && y - th - GAP >= 0
     const aside = line ? GAP : half(w / n) + GAP, room = x + aside + tw <= width
     const tx = over ? Math.max(0, Math.min(width - tw, x - tw / 2)) : room ? x + aside : Math.max(0, x - aside - tw)
+    if (el.style.transform) el.dataset.placed = '' // appears in place, then glides
     el.style.transform = `translate(${Math.round(tx)}px, ${Math.round(over ? y - th - GAP : line ? TOP : Math.max(0, y))}px)`
   })
 

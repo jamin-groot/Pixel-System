@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react'
 import { Calendar, today } from './calendar'
 import { Icon } from './icon'
 import { Field, wire, type FieldProps } from './input'
+import { useHold } from './motion'
 import { place, useFollow } from './place'
 
 export type DateFieldProps = FieldProps & {
@@ -27,6 +28,7 @@ export function DateField({ label, hideLabel, hint, error, value, onValueChange,
   const button = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const shown = useHold(open, true) // stays drawn while the panel leaves
   useFollow(open, button, panel, { align: 'end', gap: 8 })
   const f = { label, hideLabel, hint, error }
   function pick(day: string) { onValueChange(day); panel.current?.hidePopover(); button.current?.focus() }
@@ -37,7 +39,7 @@ export function DateField({ label, hideLabel, hint, error, value, onValueChange,
       </Field>
       <div ref={panel} id={`${id}c`} popover="auto" role="dialog" aria-label={label} className="px-menu px-pop" data-scroll
         onToggle={(e) => { const now = e.newState === 'open'; setOpen(now); if (now) place(button.current!, panel.current!, { align: 'end', gap: 8 }) }}>
-        <div className="px-pop-in">{open && <Calendar {...{ min, max, locale, weekStart }} from={value} to={value} onPick={pick}
+        <div className="px-pop-in" inert={!open}>{shown && <Calendar {...{ min, max, locale, weekStart }} from={value} to={value} onPick={pick}
           footer={<><button type="button" className="px-menu-btn" disabled={!!(min && today() < min) || !!(max && today() > max)} onClick={() => pick(today())}>Today</button>{value && <button type="button" className="px-menu-btn" onClick={() => pick('')}>Clear</button>}</>} />}</div>
       </div>
     </>

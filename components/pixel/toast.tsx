@@ -26,12 +26,12 @@ export function Toast({ open, onClose, sprite = 'mail', children, duration = 600
     return () => clearTimeout(t)
   }, [open, held, duration])
 
-  // On touch screens a sideways swipe throws it away. It follows the finger in whole pixels.
+  // On touch screens a sideways swipe throws it away. It follows the finger, and eases back if let go early.
   const swipe = {
     onPointerDown: (e: PointerEvent) => { if (e.pointerType === 'touch') from.current = e.clientX },
-    onPointerMove: (e: PointerEvent<HTMLElement>) => { if (from.current !== null) e.currentTarget.style.transform = `translateX(${Math.round((e.clientX - from.current) / 4) * 4}px)` },
-    onPointerUp: (e: PointerEvent<HTMLElement>) => { if (from.current !== null && Math.abs(e.clientX - from.current) > 80) onClose(); else e.currentTarget.style.transform = ''; from.current = null },
-    onPointerCancel: (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.transform = ''; from.current = null },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => { if (from.current !== null) Object.assign(e.currentTarget.style, { transition: 'none', transform: `translateX(${Math.round(e.clientX - from.current)}px)` }) },
+    onPointerUp: (e: PointerEvent<HTMLElement>) => { if (from.current !== null && Math.abs(e.clientX - from.current) > 80) onClose(); else if (from.current !== null) Object.assign(e.currentTarget.style, { transition: '', transform: '' }); from.current = null },
+    onPointerCancel: (e: PointerEvent<HTMLElement>) => { Object.assign(e.currentTarget.style, { transition: '', transform: '' }); from.current = null },
   }
 
   // The status region is always on the page, so screen readers notice what lands in it.

@@ -3,6 +3,7 @@ import { useId, useRef, useState, useSyncExternalStore } from 'react'
 import { add, addMonths, Calendar, read, today as readerToday } from './calendar'
 import { Icon } from './icon'
 import { Field, wire, type FieldProps } from './input'
+import { useHold } from './motion'
 import { place, useFollow } from './place'
 
 /** First and last day, both included, written as 2026-12-24. */
@@ -41,6 +42,7 @@ export function DateRange({ label, hideLabel, hint, error, value, onValueChange,
   const button = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const shown = useHold(open, true) // stays drawn while the panel leaves
   const [anchor, setAnchor] = useState<string>() // the first press of two
   const [side, setSide] = useState<'from' | 'to'>() // the end being changed, once its field is pressed
   const [ends, setEnds] = useState<Range>({ from: '', to: '' }) // what is in the two fields, finished or not
@@ -50,7 +52,7 @@ export function DateRange({ label, hideLabel, hint, error, value, onValueChange,
   // The server cannot know the reader's language, so the first paint is in English and then corrected.
   const own = useSyncExternalStore(never, () => navigator.language, () => 'en-GB'), lang = locale ?? own
   const months = useSyncExternalStore(watch, () => (matchMedia(phone).matches ? 1 : 2), () => 2)
-  const now = today ?? (open ? readerToday() : '')
+  const now = today ?? (shown ? readerToday() : '')
   const say = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   // Servers and browsers put different kinds of space around the dash, which React would treat as a mismatch.
   const span = (r: Range) => say.formatRange(read(r.from), read(r.to)).replace(/\s+/g, ' ')
@@ -91,7 +93,7 @@ export function DateRange({ label, hideLabel, hint, error, value, onValueChange,
           setOpen(showing); setAnchor(undefined); setSide(undefined); setTurn(0); setEnds(value ?? { from: '', to: '' })
           if (showing) place(button.current!, panel.current!, { gap: 8 })
         }}>
-        <div className="px-pop-in">{open && <div className="px-range">
+        <div className="px-pop-in" inert={!open}>{shown && <div className="px-range">
           <div className="px-range-bar">
             {(['from', 'to'] as const).map((k) => (
               <label key={k} data-next={next === k || undefined}><span>{k === 'from' ? 'First day' : 'Last day'}</span>

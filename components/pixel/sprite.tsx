@@ -1,4 +1,4 @@
-import { palette, sprites, type SpriteDef, type SpriteName } from './sprites'
+import { palette, sprites, type SpriteDef, type SpriteMove, type SpriteName } from './sprites'
 
 type Run = { x: number; y: number; w: number; fill: string }
 
@@ -27,22 +27,24 @@ export type SpriteProps = {
   scale?: number
   /** Plays the frames, if the sprite has more than one. */
   playing?: boolean
+  /** How it moves when pointed at. Each sprite has its own. Use false to keep it still. */
+  move?: SpriteMove | false
   /** Describes the sprite. Leave out when it is decoration. */
   label?: string
   className?: string
 }
 
-export function Sprite({ name, scale = 3, playing = false, label, className = '' }: SpriteProps) {
+export function Sprite({ name, scale = 3, playing = false, move, label, className = '' }: SpriteProps) {
   const def: SpriteDef = sprites[name]
   const w = def.frames[0][0].length + 2
   const h = def.frames[0].length + 2
   return (
-    <svg className={`px-sprite ${className}`} data-playing={playing && def.frames.length > 1 ? '' : undefined}
+    <svg className={`px-sprite ${className}`} data-playing={playing && def.frames.length > 1 ? '' : undefined} data-move={(move ?? def.move ?? 'hop') || undefined}
       width={w * scale} height={h * scale} viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges"
       role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      {def.frames.map((rows, f) => (
+      <g className="px-live"><g className="px-set">{def.frames.map((rows, f) => (
         <g key={f}>{draw(rows, def.outline !== false).map((r) => <rect key={`${r.x}-${r.y}`} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />)}</g>
-      ))}
+      ))}</g></g>
     </svg>
   )
 }

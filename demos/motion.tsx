@@ -21,7 +21,7 @@ export default function Demo() {
       </Button>
       <Button tone="paper" size="sm" onClick={() => setOpen(true)}>Open a dialog</Button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Hello" actions={<Button size="sm" onClick={() => setOpen(false)}>Close it</Button>}>
-        <p>It arrives in six frames and leaves in three.</p>
+        <p>It lands softly and leaves a little quicker.</p>
       </Dialog>
     </div>
   )

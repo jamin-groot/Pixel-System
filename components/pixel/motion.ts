@@ -9,7 +9,7 @@ export function useHold<T>(open: boolean, value: T): T | null {
   useEffect(() => { if (open) last.current = value })
   useEffect(() => {
     if (open) return
-    const t = setTimeout(() => setHeld(false), 140)
+    const t = setTimeout(() => setHeld(false), 220) // a little longer than --px-t-out
     return () => clearTimeout(t)
   }, [open])
   return open ? value : held ? last.current : null

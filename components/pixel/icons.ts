@@ -250,3 +250,22 @@ export function iconPath(name: IconName, active = false) {
   }
   return d
 }
+
+/** How an icon moves when its button is pointed at. The rest make a small hop. */
+const moving = {
+  up: 'up arrowUp rise upload expand rocket like login',
+  down: 'down arrowDown fall download collapse save dislike archive inbox drop',
+  left: 'left arrowLeft undo logout',
+  right: 'right arrowRight redo send skip truck external play key',
+  swing: 'bell bellOff tag announce alarm timer lock unlock pin attach trophy call idea',
+  turn: 'settings plus close sun',
+  spin: 'refresh compass globe target',
+  beat: 'heart star smile sad fire bolt info help success error warning blocked shield battery wifi fingerprint',
+  blink: 'eye eyeOff camera scan video',
+  wiggle: 'edit trash search zoomIn zoomOut gift hourglass hammer palette clock history gamepad music plug',
+  grow: 'chart trend gauge database sound microphone cup',
+  sway: 'flag leaf bookmark moon food crown',
+}
+export type IconMove = keyof typeof moving | 'hop'
+const moves = new Map(Object.entries(moving).flatMap(([move, names]) => names.split(' ').map((n) => [n, move as IconMove])))
+export const iconMove = (name: IconName): IconMove => moves.get(name) ?? 'hop'

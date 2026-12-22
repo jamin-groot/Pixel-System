@@ -29,6 +29,7 @@ import tooltip from './tooltip'
 import popover from './popover'
 import accordion from './accordion'
 import radioGroup from './radio-group'
+import spriteStates from './sprite-states'
 import combobox from './combobox'
 import dateField from './date-field'
 import dateRange from './date-range'
@@ -38,4 +39,4 @@ import screen from './screen'
 
 export const demos: Record<string, ComponentType> = { button, 'button-props': buttonProps, 'button-async': buttonAsync, checkbox, switch: switchDemo, slider, progress, hearts, tabs, toast,
   'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty,
-  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange, 'icon-states': iconStates, motion, screen }
+  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange, 'icon-states': iconStates, 'sprite-states': spriteStates, motion, screen }

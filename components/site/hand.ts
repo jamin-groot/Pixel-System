@@ -60,7 +60,6 @@ export function makeHand(root: HTMLElement, cursor: HTMLElement, live: () => boo
     while (+el.value !== goal) { set(el, String(+el.value + Math.sign(goal - +el.value) * step)); await glide(...spot(), 90) }
     await wait(500)
   }
-  async function choose(what: Spot, value: string) { const el = await to(what, 0, [.8, .6]); mark(el, 'data-active'); await wait(140); mark(null, 'data-active'); set(el, value); await wait(900) }
   /** Passes along something, such as the days of a chart. */
   async function sweep(what: Spot, stops: number[]) {
     const el = find(what)
@@ -69,5 +68,5 @@ export function makeHand(root: HTMLElement, cursor: HTMLElement, live: () => boo
   /** Brings things on one after another. Call it first, before anything is drawn. */
   function arrive(what: string, gap = 120) { root.querySelectorAll<HTMLElement>(what).forEach((e, i) => { e.classList.add('play-in'); e.style.animationDelay = `${i * gap}ms` }) }
   function rest() { leave(); for (const n of ['data-active', 'data-focus']) mark(null, n); if (cursor.matches(':popover-open')) cursor.hidePopover() }
-  return { wait, to, tap, type, slide, choose, sweep, arrive, leave, rest }
+  return { wait, to, tap, type, slide, sweep, arrive, leave, rest }
 }

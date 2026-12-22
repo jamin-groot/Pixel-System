@@ -15,11 +15,11 @@ export default function Home() {
         ) })}
       </div>
       <section id="how"><h2>How it works</h2><ul>
-        <li><b>Quiet surfaces, loud controls.</b> Cards, tables and pages use thin grey lines and clear type, so numbers stay readable. Things you press get the ink outline and the colour.</li>
+        <li><b>Quiet surfaces, loud controls.</b> Cards, tables and pages use thin grey lines and clear type, so numbers stay readable. Things you press get the colour.</li>
         <li><b>Native underneath.</b> Buttons, inputs, dialogs and menus are the browser&rsquo;s own, so keyboards, forms and screen readers work as they always have.</li>
         <li><b>Your code.</b> Copy the folder. There is no package, no theme provider and nothing to configure.</li></ul></section>
       <section id="build"><h2>Building an app</h2><p>Start with <Link href="/docs/app-shell">App shell</Link> for the frame, put <Link href="/docs/stat">Stat</Link>, <Link href="/docs/line-chart">Line chart</Link> and <Link href="/docs/table">Table</Link> inside <Link href="/docs/card">Card</Link>, then add <Link href="/docs/dialog">Dialog</Link> and <Link href="/docs/toast">Toast</Link> for the work itself. <Link href="/docs/building">Building a screen</Link> goes through it step by step. The <Link href="/example">example app</Link> is built from these parts and nothing else.</p></section>
-      <section id="rule"><h2>The one rule</h2><p>Never blur a pixel. Sprites and icons grow in whole numbers, corners are steps and movement happens in frames. If an edge looks soft, something is wrong.</p></section>
+      <section id="rule"><h2>The one rule</h2><p>Never blur a pixel. Sprites and icons grow in whole numbers, and corners are steps. If an edge looks soft once it has stopped moving, something is wrong.</p></section>
     </Page>
   )
 }
