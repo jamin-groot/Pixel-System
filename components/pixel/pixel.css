@@ -166,7 +166,7 @@
 
 .px-field[data-error] .px-field-box { animation: px-shake 240ms steps(1); }
 
-.px-field-btn { margin-right: 2px; } .px-date::-webkit-calendar-picker-indicator { display: none; } .px-field input.px-date { min-width: 128px; } .px-field input.px-combo { padding-right: var(--px-space-8); text-overflow: ellipsis; }
+.px-field-btn { margin-right: 2px; } .px-date::-webkit-calendar-picker-indicator { display: none; } /* Firefox cannot hide its own calendar icon, so cut it off. */ @supports (-moz-appearance: none) { .px-date { clip-path: inset(0 23px 0 0); } .px-field input.px-date { clip-path: inset(0 30px 0 0); } } .px-field input.px-date { min-width: 128px; } .px-field input.px-combo { padding-right: var(--px-space-8); text-overflow: ellipsis; }
 
 /* Panels beside something: Popover, the calendar, Combobox lists and Tooltip */
 .px-pop { background: var(--px-edge); color: var(--px-ink); font: 400 14px/1.5 var(--px-font-text); overflow: hidden; padding: 2px; outline: 0; } .px-pop:popover-open { display: flex; } .px-pop-in { position: relative; flex: 1; min-width: 0; padding: var(--px-space-3) var(--px-space-4) var(--px-space-4); overflow-y: auto; overscroll-behavior: contain; }

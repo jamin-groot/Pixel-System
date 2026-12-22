@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Icon } from '@/components/pixel'
 import { Page } from '@/components/site/page'
-import { demos } from '@/demos'
+import { PlayButton, Stage } from '@/components/site/stage'
 import { docs } from '@/lib/docs'
 
 export default function Home() {
@@ -9,8 +9,8 @@ export default function Home() {
     <Page slug="" title="Introduction" summary="Pixel-art React components for building real dashboards and apps. The page stays calm, and the controls come alive." toc={[['components', 'Components'], ['how', 'How it works'], ['build', 'Building an app'], ['rule', 'The one rule']]}
       actions={<><Link className="chip step" href="/example"><Icon name="chart" scale={1} />Open the example app</Link><Link className="chip step" href="/docs/installation"><Icon name="download" scale={1} />Install</Link></>}>
       <div className="gallery" id="components">
-        {docs.map((d) => { const Demo = demos[d.slug]; return (
-          <article key={d.slug} className="tile" data-wide={d.wide || undefined}><div className="tile-stage"><div><Demo /></div></div>
+        {docs.map((d) => { return (
+          <article key={d.slug} className="tile" data-wide={d.wide || undefined}><PlayButton name={d.title} /><Stage name={d.slug} title={d.title} wide={d.wide} />
             <Link href={`/docs/${d.slug}`}><span><b>{d.title}</b><small>{d.summary}</small></span><i><Icon name="right" scale={1} /></i></Link></article>
         ) })}
       </div>

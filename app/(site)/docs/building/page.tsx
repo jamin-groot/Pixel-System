@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { Code, Demo } from '@/components/site/demo'
 import { Page } from '@/components/site/page'
-import Screen from '@/demos/screen'
 import { demoSource } from '@/lib/source'
 
 export const metadata = { title: 'Building a screen' }
@@ -9,7 +8,7 @@ export default function Building() {
   return (
     <Page slug="building" title="Building a screen" summary="From an empty file to a working screen in four steps." toc={[['result', 'What you will build'], ['frame', '1. The frame'], ['content', '2. The content'], ['action', '3. The action'], ['states', '4. The other states']]}>
       <section id="result"><h2>What you will build</h2><p>A kitchen screen that lists tonight&rsquo;s orders. Press Ready on one, and the count, the status and the message all follow. The Code tab has the whole file.</p>
-        <Demo name="screen" code={demoSource('screen')} wide><Screen /></Demo></section>
+        <Demo name="screen" code={demoSource('screen')} wide /></section>
       <section id="frame"><h2>1. The frame</h2><p><Link href="/docs/app-shell">App shell</Link> gives you the sidebar, the top bar and the phone menu. Start with it, even when there is only one place to go.</p>
         <Code name="kitchen.tsx" code={'<AppShell brand="Kitchen" title={<h1>Orders</h1>}\n  nav={[{ items: [{ label: \'Orders\', icon: \'box\', href: \'/\', current: true }] }]}>\n  {/* the screen goes here */}\n</AppShell>'} /></section>
       <section id="content"><h2>2. The content</h2><p>Put the number people look for first in a <Link href="/docs/stat">Stat</Link>, then the detail in a <Link href="/docs/table">Table</Link>. Each subject gets its own <Link href="/docs/card">Card</Link>. A table card is <code>flush</code>, so its lines reach the edges.</p>

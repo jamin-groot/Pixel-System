@@ -5,7 +5,7 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-export const site = { name: 'Pixel-System', version: '0.5', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
+export const site = { name: 'Pixel-System', version: '0.5.1', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
@@ -23,7 +23,7 @@ const listed: Doc[] = [
       ['tone', "'cobalt' | 'leaf' | 'gold' | 'red' | 'paper'", "'cobalt'", 'Cobalt is the main action, leaf confirms, gold rewards, red destroys and paper steps back.'],
       ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'", 'Heights of 32, 40, 52 and 68 px. Use xs in toolbars and tables.'],
       ['icon', 'ReactNode', '—', 'A Sprite or an Icon. Without a label the button is square.'],
-      ['busy', 'boolean', 'false', 'Keeps focus, ignores presses and shows marching dots.'], ['result', "'done' | 'failed'", '—', 'How the work ended. Done draws a tick, failed shakes the key. Change the label to match.'], native('button')],
+      ['busy', 'boolean', 'false', 'Keeps focus, ignores presses and shows marching dots.'], ['result', "'done' | 'failed'", '—', 'How the work ended. Done turns the key green and draws a tick. Failed turns it red, draws a cross and shakes it. Both replace the tone and icon. Change the label to match.'], native('button')],
     a11y: ['It is a real button, so focus, Enter and Space work as usual.', 'Busy uses aria-busy and aria-disabled, so focus is not lost while waiting.', 'Every tone keeps its label at 4.5:1 contrast or better.', 'A button with only a sprite needs an aria-label.'], needs: ['button.tsx'] },
   { group: 'Inputs', slug: 'checkbox', title: 'Checkbox', summary: 'The tick is laid down one pixel at a time.',
     use: ['Turning independent options on or off.', 'Lists where any number can be picked.'], not: ['Settings that apply at once. Use Switch.', 'Picking exactly one option.'],

@@ -6,7 +6,7 @@ export const metadata = { title: 'Colour' }
 const papers: [string, string][] = [['ground', 'The page.'], ['surface', 'Cards, fields and menus.'], ['hover', 'A row or item under the pointer.'], ['sunk', 'Tracks, pressed and selected.']]
 const inks: [string, string][] = [['ink', 'Text you must read.'], ['muted', 'Labels and help.'], ['edge', 'Borders of fields, and anything disabled.'], ['hair', 'Thin lines between things. Decoration only.']]
 const roles: [string, string, string][] = [['info', 'Under way', 'Links, focus, the current place and work in progress.'], ['good', 'Delivered', 'Finished, healthy, better than before.'], ['warning', 'Waiting', 'Needs a look soon.'], ['danger', 'Cancelled', 'Failed, or cannot be undone.']]
-const paints: [string, string][] = [['cobalt', 'The main action.'], ['leaf', 'Yes, on, done.'], ['gold', 'Rewards and small celebrations.'], ['red', 'Actions that destroy.']]
+const paints: [string, string][] = [['cobalt', 'The main action.'], ['leaf', 'Yes, on, done.'], ['gold', 'Rewards and small celebrations.'], ['red', 'Actions that destroy, and work that failed.']]
 const Flat = ({ items }: { items: [string, string][] }) => <div className="paints">{items.map(([n, u]) => <div key={n}><div className="paint flat" aria-hidden><i style={{ background: `var(--px-${n})` }} /></div><code>--px-{n}</code><p>{u}</p></div>)}</div>
 
 export default function Colour() {

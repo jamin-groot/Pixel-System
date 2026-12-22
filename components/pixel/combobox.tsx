@@ -75,7 +75,8 @@ export function Combobox({ label, hideLabel, hint, error, options, value, onValu
       {name && <input type="hidden" name={name} value={value} />}
       {/* Presses here must not take focus from the field, or it would close first. */}
       <div ref={list} popover="manual" className="px-list" data-scroll onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()}>
-        <div className="px-list-in">
+        {/* A scrolling box is a Tab stop of its own in Firefox. The arrow keys already move through the list. */}
+        <div className="px-list-in" tabIndex={-1}>
           <div id={`${id}l`} role="listbox" aria-label={label}>
             {open && rows.map((o, i) => (
               <div key={o.value} id={`${id}o${i}`} role="option" aria-selected={o.value === value} data-at={i === now || undefined} onPointerMove={() => i !== now && setAt(i)} onClick={() => pick(o.value)}>
