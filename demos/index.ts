@@ -49,8 +49,21 @@ import voice from './voice'
 import voiceMic from './voice-mic'
 import pixelImage from './pixel-image'
 import chat from './chat'
+import pagination from './pagination'
+import breadcrumb from './breadcrumb'
+import tree from './tree'
+import numberField from './number-field'
+import codeField from './code-field'
+import tagField from './tag-field'
+import timeField from './time-field'
+import colorField from './color-field'
+import rating from './rating'
+import kbd from './kbd'
+import hoverCard from './hover-card'
+import contextMenu from './context-menu'
 
 export const demos: Record<string, ComponentType> = { button, 'button-props': buttonProps, 'button-async': buttonAsync, checkbox, switch: switchDemo, slider, progress, hearts, tabs, toast,
   'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty,
   tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange, 'icon-states': iconStates, 'sprite-states': spriteStates, motion, screen,
-  bot, thinking, 'thinking-states': thinkingStates, message, 'message-actions': messageActions, composer, 'tool-call': toolCall, decisions, beam, voice, 'voice-mic': voiceMic, 'pixel-image': pixelImage, chat }
+  bot, thinking, 'thinking-states': thinkingStates, message, 'message-actions': messageActions, composer, 'tool-call': toolCall, decisions, beam, voice, 'voice-mic': voiceMic, 'pixel-image': pixelImage, chat,
+  pagination, breadcrumb, tree, 'number-field': numberField, 'code-field': codeField, 'tag-field': tagField, 'time-field': timeField, 'color-field': colorField, rating, kbd, 'hover-card': hoverCard, 'context-menu': contextMenu }

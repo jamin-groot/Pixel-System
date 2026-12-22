@@ -41,6 +41,18 @@ export function makeHand(root: HTMLElement, cursor: HTMLElement, live: () => boo
     el.click()
     await wait(420)
   }
+  /** Presses a key on something, or on the page. */
+  async function key(name: string, what: Spot | null = null, held = 260) {
+    const el = what ? find(what) : root, send = (type: string) => el.dispatchEvent(new KeyboardEvent(type, { key: name, bubbles: true, cancelable: true }))
+    send('keydown'); await wait(held); send('keyup'); await wait(200)
+  }
+  /** The other mouse button. */
+  async function more(what: Spot) {
+    const el = await to(what, 0, [.4, .5]), b = el.getBoundingClientRect()
+    await wait(200)
+    el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: b.left + b.width * .4, clientY: b.top + b.height * .5 }))
+    await wait(500)
+  }
   function set(el: HTMLElement, value: string) {
     const proto = el instanceof HTMLSelectElement ? HTMLSelectElement : el instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement
     Object.getOwnPropertyDescriptor(proto.prototype, 'value')!.set!.call(el, value)
@@ -68,5 +80,5 @@ export function makeHand(root: HTMLElement, cursor: HTMLElement, live: () => boo
   /** Brings things on one after another. Call it first, before anything is drawn. */
   function arrive(what: string, gap = 120) { root.querySelectorAll<HTMLElement>(what).forEach((e, i) => { e.classList.add('play-in'); e.style.animationDelay = `${i * gap}ms` }) }
   function rest() { leave(); for (const n of ['data-active', 'data-focus']) mark(null, n); if (cursor.matches(':popover-open')) cursor.hidePopover() }
-  return { wait, to, tap, type, slide, sweep, arrive, leave, rest }
+  return { wait, to, tap, key, more, type, slide, sweep, arrive, leave, rest }
 }

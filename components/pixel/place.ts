@@ -3,7 +3,7 @@ import { useEffect, type RefObject } from 'react'
 type Options = { align?: 'start' | 'center' | 'end'; above?: boolean; gap?: number }
 
 /** Puts an open panel beside something, on the side with room, and keeps it on the screen. */
-export function place(by: Element, panel: HTMLElement, { align = 'start', above = false, gap = 4 }: Options = {}) {
+export function place(by: Pick<Element, 'getBoundingClientRect'>, panel: HTMLElement, { align = 'start', above = false, gap = 4 }: Options = {}) {
   const s = panel.style
   s.maxHeight = ''
   panel.dataset.placed = ''

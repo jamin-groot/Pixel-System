@@ -58,4 +58,18 @@ export const plays: Record<string, Play> = {
   'voice-mic': { run: async (h) => { await h.to('button'); await h.wait(3000) } }, // never pressed for you: it would ask for the microphone
   'pixel-image': { room: [400, 420], run: async (h) => { await h.wait(4800); await h.tap('button', 'Make another'); await h.wait(4400) } },
   chat: { room: [520, 580], run: async (h) => { await h.type('textarea', 0, 'Which night was busiest?'); await h.tap('button', 'Send'); await h.wait(5200); await h.tap('.px-calls-top'); await h.wait(1600) } },
+  pagination: { run: async (h) => { const wide = document.querySelector<HTMLElement>('.px-paging ol')!.offsetWidth > 0; for (const n of wide ? ['Page 4', 'Page 5', 'Next page', 'Page 24', 'Previous page', 'Page 1'] : ['Next page', 'Next page', 'Previous page']) { await h.tap('button', n); await h.wait(500) } } },
+  breadcrumb: { run: async (h) => { await h.wait(500); await h.to('a', 1); await h.wait(400); await h.tap('button'); await h.wait(1800) } },
+  tree: { room: [430, 430], top: true, run: async (h) => { await h.tap('.px-tree-row', 'Burgers'); await h.wait(400); await h.tap('.px-tree-row', 'Double'); await h.wait(700); await h.tap('.px-tree-row', 'Shops'); await h.wait(600); await h.tap('.px-tree-row', 'Menu'); await h.wait(500); await h.tap('.px-tree-row', 'Harbour'); await h.wait(700) } },
+  'number-field': { run: async (h) => { await h.tap('button', 'More: Buns'); await h.tap('button', 'More: Buns'); await h.tap('button', 'Less: Cheese'); await h.type('input', 0, '48'); await h.wait(500) } },
+  'code-field': { run: async (h) => { await h.type('input', 0, '128250'); await h.wait(1500); await h.type('input', 0, '128256', '12825'); await h.wait(1800) } },
+  'tag-field': { run: async (h) => { await h.type('.px-tags > input', 0, 'Onion'); await h.key('Enter', '.px-tags > input'); await h.type('.px-tags > input', 0, 'Bacon'); await h.key('Enter', '.px-tags > input'); await h.wait(700); await h.tap('.px-tag button', 'Cheese'); await h.key('Backspace', '.px-tags > input'); await h.wait(500); await h.key('Backspace', '.px-tags > input'); await h.wait(700) } },
+  'time-field': { room: [480, 560], top: true, run: async (h) => { await h.tap('.px-field-btn'); await h.wait(400); await h.tap('.px-time-keys button', '9'); await h.wait(500); await h.tap('.px-time-keys:last-child button', '45'); await h.wait(900) } },
+  'color-field': { room: [560, 620], top: true, run: async (h) => {
+    await h.tap('.px-field-btn'); await h.wait(300); await h.tap('.px-color-swatches button', 5); await h.wait(400); await h.tap('.px-color-swatches button', 2); await h.wait(400)
+    await h.to('.px-color-hue', 0, [.75, .5]); for (let i = 0; i < 9; i++) await h.key('ArrowRight', '.px-color-hue', 10); await h.to('.px-color-plane', 0, [.7, .3]); for (let i = 0; i < 5; i++) await h.key('ArrowLeft', '.px-color-plane', 10); await h.wait(500); await h.key('Escape'); await h.tap('.px-field-btn'); await h.wait(700) } },
+  rating: { run: async (h) => { await h.tap('.px-rate label', 1); await h.wait(500); await h.tap('.px-rate label', 4); await h.wait(1200) } },
+  kbd: { run: async (h) => { await h.wait(500); for (const k of ['ArrowUp', 'ArrowDown', 'k', 's', 'Escape']) { await h.key(k); await h.wait(250) } } },
+  'hover-card': { run: async (h) => { await h.wait(400); await h.to('a'); await h.wait(2400); h.leave(); await h.wait(900) } },
+  'context-menu': { room: [400, 460], top: true, run: async (h) => { await h.more('.px-card'); await h.to('[role=menuitem]', 1); await h.wait(300); await h.tap('[role=menuitem]', 'Send again'); await h.wait(1200) } },
 }
