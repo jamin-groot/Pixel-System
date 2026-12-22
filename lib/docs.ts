@@ -5,7 +5,7 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-export const site = { name: 'Pixel-System', version: '0.2', tagline: 'Quiet pages, loud pixels.' }
+export const site = { name: 'Pixel-System', version: '0.2', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
@@ -140,11 +140,11 @@ const listed: Doc[] = [
 export const groups = ['Get started', 'App', 'Data', 'Actions', 'Inputs', 'Feedback']
 export const docs = groups.flatMap((g) => listed.filter((d) => d.group === g))
 
-export const guides = [{ slug: '', title: 'Introduction' }, { slug: 'installation', title: 'Installation' }, { slug: 'style', title: 'Style' }, { slug: 'sprites', title: 'Sprites and icons' }, { slug: 'ai', title: 'For AI agents' }, { slug: 'changelog', title: 'Changelog' }]
+export const guides = [{ slug: '', title: 'Introduction' }, { slug: 'installation', title: 'Installation' }, { slug: 'building', title: 'Building a screen' }, { slug: 'style', title: 'Style' }, { slug: 'sprites', title: 'Sprites and icons' }, { slug: 'ai', title: 'For AI agents' }, { slug: 'changelog', title: 'Changelog' }]
 export const pages: { slug: string; title: string; group: string; fresh?: boolean }[] = [...guides.map((g) => ({ ...g, group: 'Get started' })), ...docs]
 export const href = (slug: string) => (slug ? `/docs/${slug}` : '/')
 
 export function markdown(d: Doc, demo: (name: string) => string) {
   const list = (a: string[]) => a.map((x) => `- ${x}`).join('\n')
-  return `# ${d.title}\n\n${d.summary}\n\n## Use it for\n\n${list(d.use)}\n\n## Not for\n\n${list(d.not)}\n\n## Files\n\nCopy into components/pixel/, along with pixel.css: ${d.needs.join(', ')}\n\n## Usage\n\n\`\`\`tsx\n${d.usage}\n\`\`\`\n${d.examples.map((e) => `\n## Example: ${e.title}\n\n${e.text}\n\n\`\`\`tsx\n${demo(e.demo)}\`\`\`\n`).join('')}\n## Props\n\n| Prop | Type | Default | About |\n| --- | --- | --- | --- |\n${d.props.map((p) => `| ${p.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}\n\n## Accessibility\n\n${list(d.a11y)}\n`
+  return `# ${d.title}\n\n${d.summary}\n\n## Use it for\n\n${list(d.use)}\n\n## Not for\n\n${list(d.not)}\n\n## Files\n\n\`\`\`bash\nnpx shadcn@latest add ${site.registry}/${d.slug}.json\n\`\`\`\n\nOr copy into components/pixel/, along with pixel.css: ${d.needs.join(', ')}\n\n## Usage\n\n\`\`\`tsx\n${d.usage}\n\`\`\`\n${d.examples.map((e) => `\n## Example: ${e.title}\n\n${e.text}\n\n\`\`\`tsx\n${demo(e.demo)}\`\`\`\n`).join('')}\n## Props\n\n| Prop | Type | Default | About |\n| --- | --- | --- | --- |\n${d.props.map((p) => `| ${p.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}\n\n## Accessibility\n\n${list(d.a11y)}\n`
 }

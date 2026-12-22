@@ -5,6 +5,14 @@ Quiet pages, loud pixels. Pixel-art React components for building dashboards and
 - **Components** are in `components/pixel/`. They have no dependencies beyond React: copy the folder into your project and import `pixel.css` once.
 - **Docs** are a static Next.js site. Page content lives in `lib/docs.ts`, and every live demo is its own file in `demos/`.
 
+## Install the components
+
+```bash
+npx shadcn@latest add https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r/pixel-system.json
+```
+
+This adds all of them to `components/pixel/`. For one component, swap `pixel-system` for its name, such as `button`.
+
 ## Run it
 
 ```bash
@@ -18,3 +26,4 @@ npm run build   # static site in out/
 1. Write it in `components/pixel/` and export it from `index.ts`.
 2. Add a demo in `demos/` and register it in `demos/index.ts`.
 3. Describe it in `lib/docs.ts`. The page, navigation, Markdown and `llms.txt` follow from that.
+4. Run `npm run registry` and commit `public/r/`, which the install command reads.

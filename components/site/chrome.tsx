@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Icon, Sprite } from '@/components/pixel'
+import { Frameworks, GitHubLogo } from './marks'
 import { groups, href, pages, site } from '@/lib/docs'
 
 const repo = 'https://github.com/jamin-groot/Pixel-System'
@@ -24,6 +25,7 @@ export function Nav({ onPick }: { onPick?: () => void }) {
   const path = usePathname()
   return (
     <nav aria-label="Docs" className="nav">
+      <div><h2>Framework</h2><Frameworks /></div>
       {groups.map((group) => (
         <div key={group}>
           <h2>{group}</h2>
@@ -51,7 +53,7 @@ export function Header() {
       <div className="frame top-in">
         <Brand />
         <nav aria-label="Site" className="pill step">{links.map(([l, h, on]) => <Link key={l} href={h} data-on={on || undefined}>{l}</Link>)}</nav>
-        <div className="top-end"><a className="gh" href={repo}>GitHub <Icon name="external" scale={1} /></a><ThemeToggle />
+        <div className="top-end"><a className="px-icon-btn gh" href={repo} aria-label="Pixel-System on GitHub"><GitHubLogo /></a><ThemeToggle />
           <button type="button" className="px-icon-btn menu-btn" aria-label="Open menu" onClick={() => drawer.current?.showModal()}><Icon name="menu" /></button></div>
       </div>
       <dialog ref={drawer} className="px-drawer" aria-label="Menu" onClick={(e) => e.target === e.currentTarget && shut()}>

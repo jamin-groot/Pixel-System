@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Icon } from '@/components/pixel'
 import { Copy } from '@/components/site/copy'
 import { Code, Demo } from '@/components/site/demo'
+import { Install } from '@/components/site/install'
 import { Page } from '@/components/site/page'
 import { demos } from '@/demos'
 import { docs, markdown } from '@/lib/docs'
@@ -28,7 +29,8 @@ export default async function ComponentPage({ params }: Props) {
       <Demo name={d.slug} code={demoSource(d.slug)} tall wide={d.wide}><Main /></Demo>
       <div className="fit step"><div><h3>Use it for</h3><ul>{d.use.map((x) => <li key={x}><Icon name="check" scale={1} />{x}</li>)}</ul></div><div><h3>Not for</h3><ul>{d.not.map((x) => <li key={x}><Icon name="close" scale={1} />{x}</li>)}</ul></div></div>
       <section id="installation"><h2>Installation</h2>
-        <p>Copy {d.needs.length > 1 ? 'these files' : 'this file'} into <code>components/pixel/</code>. You also need <code>pixel.css</code> once per project, as <a href="/docs/installation">Installation</a> explains.</p>
+        <Install name={d.slug} />
+        <p>This adds the files below to <code>components/pixel/</code>. Then import <code>pixel.css</code> once near the root, as <a href="/docs/installation">Installation</a> shows. You can also copy them by hand.</p>
         <div className="files">{d.needs.map((f) => <details key={f}><summary>{f}</summary><Code name={f} code={pixelSource(f)} /></details>)}</div>
       </section>
       <section id="usage"><h2>Usage</h2><Code name="app.tsx" code={d.usage} /></section>
