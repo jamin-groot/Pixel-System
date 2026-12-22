@@ -6,7 +6,7 @@ import { ThemeToggle } from '@/components/site/chrome'
 import { days, firstOrders, items, price, type Order, type Status } from './data'
 import './example.css'
 
-const tone = { Waiting: 'gold', Cooking: 'cobalt', Delivered: 'leaf', Cancelled: 'red' } as const
+const tone = { Waiting: 'warning', Cooking: 'info', Delivered: 'good', Cancelled: 'danger' } as const
 const pounds = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
 const exact = (n: number) => `£${n.toFixed(2)}`
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)

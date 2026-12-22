@@ -5,7 +5,7 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-export const site = { name: 'Pixel-System', version: '0.2', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
+export const site = { name: 'Pixel-System', version: '0.3', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
@@ -23,7 +23,7 @@ const listed: Doc[] = [
       ['tone', "'cobalt' | 'leaf' | 'gold' | 'red' | 'paper'", "'cobalt'", 'Cobalt is the main action, leaf confirms, gold rewards, red destroys and paper steps back.'],
       ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'", 'Heights of 32, 40, 52 and 68 px. Use xs in toolbars and tables.'],
       ['icon', 'ReactNode', '—', 'A Sprite or an Icon. Without a label the button is square.'],
-      ['busy', 'boolean', 'false', 'Keeps focus, ignores presses and shows marching dots.'], native('button')],
+      ['busy', 'boolean', 'false', 'Keeps focus, ignores presses and shows marching dots.'], ['result', "'done' | 'failed'", '—', 'How the work ended. Done draws a tick, failed shakes the key. Change the label to match.'], native('button')],
     a11y: ['It is a real button, so focus, Enter and Space work as usual.', 'Busy uses aria-busy and aria-disabled, so focus is not lost while waiting.', 'Every tone keeps its label at 4.5:1 contrast or better.', 'A button with only a sprite needs an aria-label.'], needs: ['button.tsx'] },
   { group: 'Inputs', slug: 'checkbox', title: 'Checkbox', summary: 'The tick is laid down one pixel at a time.',
     use: ['Turning independent options on or off.', 'Lists where any number can be picked.'], not: ['Settings that apply at once. Use Switch.', 'Picking exactly one option.'],
@@ -54,17 +54,17 @@ const listed: Doc[] = [
     use: ['Two to five views of the same thing.'], not: ['Steps that must happen in order.', 'Moving between pages.'],
     usage: `import { Tabs } ${from}\n\n<Tabs label="Inventory" items={[\n  { value: 'food', label: 'Food', content: 'One burger.' },\n  { value: 'tools', label: 'Tools', content: 'A small ladder.' },\n]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the group for screen readers.'], ['items', '{ value, label, content }[]', 'required', 'The tabs and what each one shows.'], ['defaultValue', 'string', 'first item', 'The tab open at the start.'], ['onValueChange', '(value: string) => void', '—', 'Called with the opened tab.']],
-    a11y: ['Arrow keys, Home and End move between tabs.', 'Tab moves from the tabs into the open panel.'], needs: ['tabs.tsx'] },
+    a11y: ['Arrow keys, Home and End move between tabs.', 'Tab moves from the tabs into the open panel.'], needs: ['tabs.tsx', 'motion.ts'] },
   { group: 'Feedback', slug: 'toast', title: 'Toast', summary: 'A short message that climbs up from the edge, with a sprite to carry it.',
     use: ['Confirming something the person just did.'], not: ['Errors that need fixing. Say so where the problem is.', 'Anything the person must not miss.'],
     usage: `import { Toast } ${from}\n\n<Toast open={open} onClose={() => setOpen(false)}>\n  Your letter is on its way.\n</Toast>`, examples: [],
     props: [['open', 'boolean', 'required', 'Whether it is showing.'], ['onClose', '() => void', 'required', 'Called when it is dismissed or its time runs out.'], ['sprite', 'SpriteName', "'mail'", 'Who carries the message.'], ['duration', 'number', '6000', 'Milliseconds before it leaves. 0 keeps it open.']],
-    a11y: ['Announced politely, without moving focus.', 'Hover or focus stops the clock.'], needs: ['toast.tsx', 'sprite.tsx', 'sprites.ts'] },
-  { group: 'App', slug: 'app-shell', title: 'App shell', wide: true, fresh: true, summary: 'The frame of an app: sidebar, top bar and content. On a narrow screen the sidebar becomes a drawer.',
+    a11y: ['Announced politely, without moving focus.', 'Hover or focus stops the clock.'], needs: ['motion.ts', 'toast.tsx', 'sprite.tsx', 'sprites.ts'] },
+  { group: 'App', slug: 'app-shell', title: 'App shell', wide: true, fresh: true, summary: 'The frame of an app: sidebar, top bar and content. On a phone the main places move to a bar at the bottom.',
     use: ['Dashboards, admin tools and settings areas.', 'Apps with three or more places to go.'], not: ['Marketing pages and articles.', 'A single screen with nowhere else to go.'],
     usage: `import Link from 'next/link'\nimport { AppShell } ${from}\n\n<AppShell brand="Burger Bay" title={<h1>Overview</h1>} linkAs={Link}\n  nav={[{ items: [\n    { label: 'Overview', icon: 'home', href: '/', current: true },\n    { label: 'Orders', icon: 'box', href: '/orders', count: 4 },\n  ] }]}>\n  {children}\n</AppShell>`, examples: [],
     props: [['brand', 'ReactNode', 'required', 'Logo and name, top left.'], ['nav', '{ label?, items: ShellItem[] }[]', 'required', 'Groups of places. An item has label and icon, then href or onSelect, and optionally current and count.'], ['title', 'ReactNode', 'required', 'The page title. Pass an h1.'], ['actions', 'ReactNode', '—', 'The right of the top bar.'], ['footer', 'ReactNode', '—', 'The foot of the sidebar.'], ['linkAs', 'ElementType', "'a'", "Your router's link."]],
-    a11y: ['The current place is marked with aria-current.', 'The drawer is a native dialog: focus stays inside and Escape closes it.', 'It responds to its own width, so it also works inside a panel.'], needs: ['app-shell.tsx', 'icon.tsx'] },
+    a11y: ['The current place is marked with aria-current.', 'The drawer is a native dialog: focus stays inside and Escape closes it.', 'It responds to its own width, so it also works inside a panel.'], needs: ['app-shell.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'App', slug: 'card', title: 'Card', fresh: true, summary: 'A quiet box with stepped corners. It holds one subject.',
     use: ['Grouping a chart, table or form with its title.'], not: ['Cards inside cards.', 'Wrapping a single button or sentence.'],
     usage: `import { Card } ${from}\n\n<Card title="Latest orders" note="Last 7 days" flush>\n  <Table … />\n</Card>`, examples: [],
@@ -74,7 +74,7 @@ const listed: Doc[] = [
     use: ['The two to four numbers a person checks first.'], not: ['More than four in a row. Use a Table.', 'Numbers nobody acts on.'],
     usage: `import { Stat } ${from}\n\n<Stat label="Revenue" value="£12,480" change={8.2} versus="on last week" trend={[4, 5, 4, 7, 8]} />`, examples: [],
     props: [['label', 'string', 'required', 'What is counted.'], ['value', 'ReactNode', 'required', 'Already formatted.'], ['change', 'number', '—', 'Percent, with its sign.'], ['versus', 'string', '—', 'What it is compared with. Always say.'], ['good', "'up' | 'down'", "'up'", 'Which direction is good news.'], ['trend', 'number[]', '—', 'Recent values, oldest first.']],
-    a11y: ['The arrow is read as Up or Down, so colour is never the only sign.', 'The small line is decoration. Give the detail in a chart or table.'], needs: ['stat.tsx', 'icon.tsx', 'raster.ts'] },
+    a11y: ['The arrow is read as Up or Down, so colour is never the only sign.', 'The small line is decoration. Give the detail in a chart or table.'], needs: ['stat.tsx', 'icon.tsx', 'icons.ts', 'raster.ts'] },
   { group: 'Data', slug: 'line-chart', title: 'Line chart', wide: true, fresh: true, summary: 'Change over time, walked out one pixel at a time.',
     use: ['A value over time.', 'Comparing up to four series on one scale.'], not: ['Two different units. Draw two charts.', 'Negative numbers. The scale starts at zero.', 'Separate categories. Use a Bar chart.'],
     usage: `import { LineChart } ${from}\n\n<LineChart label="Revenue per day" series={['Online', 'Counter']}\n  data={[{ label: '1 Dec', values: [420, 310] }, { label: '2 Dec', values: [510, 280] }]}\n  format={(n) => \`£\${n}\`} />`,
@@ -88,13 +88,13 @@ const listed: Doc[] = [
     a11y: ['Arrow keys move through the bars, and each one is read out.', 'Show the numbers opens the same data as a table.'], needs: ['chart.tsx', 'raster.ts'] },
   { group: 'Data', slug: 'table', title: 'Table', wide: true, fresh: true, summary: 'Rows of things, with sorting, pages and a place for when there are none.',
     use: ['Lists where people compare, look up or act on rows.'], not: ['Layout.', 'Thousands of rows at once. Fetch a page at a time.'],
-    usage: `import { Badge, Table } ${from}\n\n<Table label="Orders" rows={orders} rowKey={(o) => o.id} pageSize={8}\n  columns={[\n    { key: 'id', label: 'Order' },\n    { key: 'status', label: 'Status', cell: (o) => <Badge tone="leaf">{o.status}</Badge> },\n    { key: 'total', label: 'Total', numeric: true, sort: (o) => o.total },\n  ]} />`, examples: [],
+    usage: `import { Badge, Table } ${from}\n\n<Table label="Orders" rows={orders} rowKey={(o) => o.id} pageSize={8}\n  columns={[\n    { key: 'id', label: 'Order' },\n    { key: 'status', label: 'Status', cell: (o) => <Badge tone="good">{o.status}</Badge> },\n    { key: 'total', label: 'Total', numeric: true, sort: (o) => o.total },\n  ]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the table for screen readers.'], ['columns', 'Column<T>[]', 'required', 'key and label, then optionally cell, sort, numeric and hideLabel.'], ['rows', 'T[]', 'required', 'Any objects.'], ['rowKey', '(row: T) => string', 'required', 'A stable id for each row.'], ['pageSize', 'number', '—', 'Adds pages when there are more rows than this.'], ['empty', 'ReactNode', "'Nothing here yet.'", 'Shown when there are no rows.'], ['defaultSort', '{ key, down? }', '—', 'The order at the start.']],
-    a11y: ['A real table with column headings and aria-sort.', 'On a narrow screen it scrolls sideways, and the keyboard can scroll it.'], needs: ['table.tsx', 'icon.tsx'] },
+    a11y: ['A real table with column headings and aria-sort.', 'On a narrow screen it scrolls sideways, and the keyboard can scroll it.'], needs: ['table.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'Data', slug: 'badge', title: 'Badge', fresh: true, summary: 'A state in a word or two, with one pixel of colour.',
     use: ['The status of a row or a thing.'], not: ['Anything you can press. Use a Button.', 'Counts in navigation. App shell has those.'],
-    usage: `import { Badge } ${from}\n\n<Badge tone="leaf">Delivered</Badge>`, examples: [],
-    props: [['tone', "'neutral' | 'cobalt' | 'leaf' | 'gold' | 'red'", "'neutral'", 'Cobalt is under way, leaf is done, gold is waiting and red has failed.'], ['children', 'ReactNode', 'required', 'One or two words.']],
+    usage: `import { Badge } ${from}\n\n<Badge tone="good">Delivered</Badge>`, examples: [],
+    props: [['tone', "'neutral' | 'info' | 'good' | 'warning' | 'danger'", "'neutral'", 'Info is under way, good is done, warning is waiting and danger has failed.'], ['children', 'ReactNode', 'required', 'One or two words.']],
     a11y: ['The word carries the meaning, and the colour only helps.'], needs: ['badge.tsx'] },
   { group: 'Data', slug: 'avatar', title: 'Avatar', fresh: true, summary: 'A small creature grown from the letters of a name. The same name always gets the same one.',
     use: ['Telling people apart in lists and menus.'], not: ['Proving who someone is. Two names can look alike.'],
@@ -105,42 +105,42 @@ const listed: Doc[] = [
     use: ['Secondary actions on a row or a card.', 'Account options.'], not: ['The main action. Keep that visible.', 'Choosing a value. Use Select.'],
     usage: `import { Menu } ${from}\n\n<Menu label="Actions for order 1042" items={[\n  { label: 'Mark as sent', icon: 'check', onSelect: send },\n  { label: 'Cancel order', icon: 'trash', danger: true, onSelect: cancel },\n]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the menu. Include what it acts on.'], ['items', '{ label, icon?, onSelect, danger?, disabled? }[]', 'required', 'The actions.'], ['children', 'ReactNode', 'three dots', 'What the button shows.']],
-    a11y: ['Arrow keys, Home and End move through it. Escape closes it and returns focus.', 'It opens above everything, so scrolling tables never cut it off.'], needs: ['menu.tsx', 'icon.tsx'] },
+    a11y: ['Arrow keys, Home and End move through it. Escape closes it and returns focus. Typing a letter jumps to an item.', 'On phones it opens as a sheet from the bottom.', 'It opens above everything, so scrolling tables never cut it off.'], needs: ['menu.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'Actions', slug: 'segmented', title: 'Segmented', fresh: true, summary: 'A few choices in a row, with one of them filled in.',
     use: ['Date ranges and view options with two to four short choices.'], not: ['More than four choices. Use Select.', 'Switching whole panels. Use Tabs.'],
     usage: `import { Segmented } ${from}\n\n<Segmented label="Period" value={period} onValueChange={setPeriod}\n  options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the group for screen readers.'], ['options', '{ value, label }[]', 'required', 'Two to four.'], ['value', 'string', 'required', 'The chosen one.'], ['onValueChange', '(value) => void', 'required', 'Called with the new choice.']],
-    a11y: ['A native radio group, so arrow keys work.'], needs: ['segmented.tsx'] },
+    a11y: ['A native radio group, so arrow keys work.'], needs: ['segmented.tsx', 'motion.ts'] },
   { group: 'Inputs', slug: 'input', title: 'Input', fresh: true, summary: 'A plain field with a clear label. Also comes as Textarea.',
     use: ['Names, amounts, dates, searches and notes.'], not: ['Choosing from a known list. Use Select.'],
     usage: `import { Input, Textarea } ${from}\n\n<Input label="Email" type="email" error="Add the part after the @." />\n<Input label="Search orders" hideLabel icon="search" type="search" />\n<Textarea label="Note" hint="Only your team sees this." />`, examples: [],
     props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['hideLabel', 'boolean', 'false', 'For search boxes and filters whose purpose is obvious.'], ['hint', 'ReactNode', '—', 'Help under the field.'], ['error', 'ReactNode', '—', 'What is wrong and how to fix it.'], ['icon', 'IconName', '—', 'Input only. Sits at the start.'], native('input')],
-    a11y: ['Label, hint and error are all connected to the field.', 'Errors have an icon and words as well as colour.', 'Text is 16 px on touch screens, so phones do not zoom in.'], needs: ['input.tsx', 'icon.tsx'] },
+    a11y: ['Label, hint and error are all connected to the field.', 'Errors have an icon and words as well as colour.', 'Text is 16 px on touch screens, so phones do not zoom in.'], needs: ['input.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'Inputs', slug: 'select', title: 'Select', fresh: true, summary: 'The native list of choices, dressed to match.',
     use: ['One choice from five or more.', 'Filters above a table.'], not: ['Two to four short choices. Use Segmented.', 'Actions. Use Menu.'],
     usage: `import { Select } ${from}\n\n<Select label="Status" options={[\n  { value: 'all', label: 'All' },\n  { value: 'sent', label: 'Sent' },\n]} />`, examples: [],
     props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['options', '{ value, label }[]', 'required', 'The choices.'], ['hideLabel', 'boolean', 'false', 'For filters.'], ['hint / error', 'ReactNode', '—', 'Same as Input.'], native('select')],
-    a11y: ['Phones show their own picker.', 'Typing jumps to a choice, as people expect.'], needs: ['input.tsx', 'icon.tsx'] },
+    a11y: ['Phones show their own picker.', 'Typing jumps to a choice, as people expect.'], needs: ['input.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'Feedback', slug: 'dialog', title: 'Dialog', fresh: true, summary: 'Stops everything for one short task or one clear question.',
     use: ['Short forms, such as adding an order.', 'Confirming something that cannot be undone.'], not: ['Long forms. Give them a page.', 'Good news. Use a Toast.'],
     usage: `import { Button, Dialog } ${from}\n\n<Dialog open={open} onClose={close} title="Cancel order 1042?"\n  actions={<><Button tone="paper" size="sm" onClick={close}>Keep it</Button><Button tone="red" size="sm" onClick={cancel}>Cancel order</Button></>}>\n  <p>The customer gets a refund. This cannot be undone.</p>\n</Dialog>`, examples: [],
     props: [['open', 'boolean', 'required', 'Whether it is showing.'], ['onClose', '() => void', 'required', 'Called on Escape, the close button or a press outside.'], ['title', 'string', 'required', 'Ask the question or name the task.'], ['actions', 'ReactNode', '—', 'Buttons, with the main one last.']],
-    a11y: ['A native modal dialog: focus moves to the first field, stays inside and returns when it closes.', 'Named by its title.'], needs: ['dialog.tsx', 'icon.tsx'] },
+    a11y: ['A native modal dialog: focus moves to the first field, stays inside and returns when it closes.', 'On touch screens focus starts on the close button, so the keyboard does not cover the form.', 'Named by its title.'], needs: ['dialog.tsx', 'icon.tsx', 'icons.ts', 'motion.ts'] },
   { group: 'Feedback', slug: 'alert', title: 'Alert', fresh: true, summary: 'Something people need to know about this page, kept in view.',
     use: ['Problems, warnings and changes that affect the whole page or card.'], not: ['Confirming an action. Use a Toast.', 'One wrong field. Use the error on Input.'],
     usage: `import { Alert } ${from}\n\n<Alert tone="warning" title="The card reader is offline">\n  Take cash until it reconnects.\n</Alert>`, examples: [],
     props: [['tone', "'info' | 'good' | 'warning' | 'danger'", "'info'", 'Each has its own icon and colour.'], ['title', 'string', 'required', 'What happened.'], ['children', 'ReactNode', '—', 'What to do about it.'], ['action', 'ReactNode', '—', 'One small button.']],
-    a11y: ['Danger is announced at once. The others wait their turn.'], needs: ['notice.tsx', 'icon.tsx', 'sprite.tsx', 'sprites.ts'] },
+    a11y: ['Danger is announced at once. The others wait their turn.'], needs: ['notice.tsx', 'icon.tsx', 'icons.ts', 'sprite.tsx', 'sprites.ts'] },
   { group: 'Feedback', slug: 'empty', title: 'Empty', fresh: true, summary: 'A friendly face for a screen with nothing on it yet. Skeleton covers the wait before.',
     use: ['First visits, cleared lists and searches with no match.'], not: ['Errors. Say what went wrong with an Alert.'],
     usage: `import { Empty, Skeleton } ${from}\n\n<Empty title="No orders match" action={<Button size="xs" tone="paper">Clear filters</Button>}>\n  Try another name or status.\n</Empty>\n\n<Skeleton width={160} height={24} />`, examples: [],
     props: [['title', 'string', 'required', 'What is missing.'], ['children', 'ReactNode', '—', 'How to fill it.'], ['action', 'ReactNode', '—', 'One button that helps.'], ['sprite', 'SpriteName', "'ghost'", 'Who is waiting there.'], ['width / height', 'number | string', "'100%' / 16", 'Skeleton only.']],
-    a11y: ['Skeletons are hidden from screen readers. Put aria-busy on their container.'], needs: ['notice.tsx', 'icon.tsx', 'sprite.tsx', 'sprites.ts'] },
+    a11y: ['Skeletons are hidden from screen readers. Put aria-busy on their container.'], needs: ['notice.tsx', 'icon.tsx', 'icons.ts', 'sprite.tsx', 'sprites.ts'] },
 ]
 export const groups = ['Get started', 'App', 'Data', 'Actions', 'Inputs', 'Feedback']
 export const docs = groups.flatMap((g) => listed.filter((d) => d.group === g))
 
-export const guides = [{ slug: '', title: 'Introduction' }, { slug: 'installation', title: 'Installation' }, { slug: 'building', title: 'Building a screen' }, { slug: 'style', title: 'Style' }, { slug: 'sprites', title: 'Sprites and icons' }, { slug: 'ai', title: 'For AI agents' }, { slug: 'changelog', title: 'Changelog' }]
+export const guides: { slug: string; title: string; fresh?: boolean }[] = [{ slug: '', title: 'Introduction' }, { slug: 'installation', title: 'Installation' }, { slug: 'building', title: 'Building a screen' }, { slug: 'style', title: 'Style' }, { slug: 'colour', title: 'Colour', fresh: true }, { slug: 'motion', title: 'Motion', fresh: true }, { slug: 'touch', title: 'Touch and phones', fresh: true }, { slug: 'icons', title: 'Icons', fresh: true }, { slug: 'sprites', title: 'Sprites' }, { slug: 'ai', title: 'For AI agents' }, { slug: 'changelog', title: 'Changelog' }]
 export const pages: { slug: string; title: string; group: string; fresh?: boolean }[] = [...guides.map((g) => ({ ...g, group: 'Get started' })), ...docs]
 export const href = (slug: string) => (slug ? `/docs/${slug}` : '/')
 

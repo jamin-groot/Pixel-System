@@ -9,7 +9,7 @@ const orders = [
   { id: '1044', who: 'Sara Lind', status: 'Cancelled', total: 8.5 },
   { id: '1043', who: 'Joe Marsh', status: 'Delivered', total: 27 },
 ]
-const tone = { Cooking: 'cobalt', Waiting: 'gold', Delivered: 'leaf', Cancelled: 'red' } as const
+const tone = { Cooking: 'info', Waiting: 'warning', Delivered: 'good', Cancelled: 'danger' } as const
 
 export default function Demo() {
   return (

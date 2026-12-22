@@ -1,5 +1,6 @@
 'use client'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useHold } from './motion'
 import { Sprite } from './sprite'
 import type { SpriteName } from './sprites'
 
@@ -14,6 +15,8 @@ export type ToastProps = {
 
 export function Toast({ open, onClose, sprite = 'mail', children, duration = 6000 }: ToastProps) {
   const [held, setHeld] = useState(false)
+  const shown = useHold(open, { sprite, children })
+  const from = useRef<number | null>(null)
   const close = useRef(onClose)
   useEffect(() => { close.current = onClose })
   useEffect(() => { if (!open) setHeld(false) }, [open])
@@ -23,13 +26,21 @@ export function Toast({ open, onClose, sprite = 'mail', children, duration = 600
     return () => clearTimeout(t)
   }, [open, held, duration])
 
+  // On touch screens a sideways swipe throws it away. It follows the finger in whole pixels.
+  const swipe = {
+    onPointerDown: (e: PointerEvent) => { if (e.pointerType === 'touch') from.current = e.clientX },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => { if (from.current !== null) e.currentTarget.style.transform = `translateX(${Math.round((e.clientX - from.current) / 4) * 4}px)` },
+    onPointerUp: (e: PointerEvent<HTMLElement>) => { if (from.current !== null && Math.abs(e.clientX - from.current) > 80) onClose(); else e.currentTarget.style.transform = ''; from.current = null },
+    onPointerCancel: (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.transform = ''; from.current = null },
+  }
+
   // The status region is always on the page, so screen readers notice what lands in it.
   return (
     <div className="px-toast-region" role="status">
-      {open && (
-        <div className="px-toast" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-          <Sprite name={sprite} scale={3} />
-          <span>{children}</span>
+      {shown && (
+        <div className="px-toast" data-leaving={!open || undefined} {...swipe} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+          <Sprite name={shown.sprite} scale={3} />
+          <span>{shown.children}</span>
           <button type="button" aria-label="Dismiss" onClick={onClose}>
             <svg viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" aria-hidden><path d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z" /></svg>
           </button>

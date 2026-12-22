@@ -27,7 +27,7 @@ export default function Demo() {
           <Card title="Tonight" flush>
             <Table label="Tonight's orders" rows={orders} rowKey={(o) => o.id} columns={[
               { key: 'who', label: 'Customer' },
-              { key: 'ready', label: 'Status', cell: (o) => <Badge tone={o.ready ? 'leaf' : 'gold'}>{o.ready ? 'Ready' : 'Waiting'}</Badge> },
+              { key: 'ready', label: 'Status', cell: (o) => <Badge tone={o.ready ? 'good' : 'warning'}>{o.ready ? 'Ready' : 'Waiting'}</Badge> },
               { key: 'do', label: 'Action', hideLabel: true, numeric: true, cell: (o) => !o.ready && <Button size="xs" tone="paper" aria-label={`Order ${o.id} is ready`} icon={<Icon name="check" scale={1} />} onClick={() => finish(o.id)}>Ready</Button> },
             ]} />
           </Card>

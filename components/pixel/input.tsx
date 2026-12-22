@@ -1,6 +1,7 @@
 'use client'
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
-import { Icon, type IconName } from './icon'
+import { Icon } from './icon'
+import type { IconName } from './icons'
 
 export type FieldProps = {
   label: string
