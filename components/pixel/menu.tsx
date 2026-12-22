@@ -2,6 +2,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Icon } from './icon'
 import type { IconName } from './icons'
+import { place, useFollow } from './place'
 
 export type MenuProps = {
   /** Names the menu, and the button when it only shows an icon. */
@@ -19,13 +20,7 @@ export function Menu({ label, children, items }: MenuProps) {
   const choices = () => [...list.current!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
 
   // The browser's popover puts the list above everything and closes it on an outside press.
-  function place() {
-    if (matchMedia('(max-width: 640px)').matches) { list.current!.style.left = list.current!.style.top = ''; choices()[0]?.focus(); return } // a sheet, placed by the stylesheet
-    const b = button.current!.getBoundingClientRect(), l = list.current!
-    l.style.left = `${Math.max(8, Math.min(b.right - l.offsetWidth, innerWidth - l.offsetWidth - 8))}px`
-    l.style.top = `${b.bottom + 4 + l.offsetHeight > innerHeight ? Math.max(8, b.top - 4 - l.offsetHeight) : b.bottom + 4}px`
-    choices()[0]?.focus()
-  }
+  useFollow(open, button, list, { align: 'end' })
   function shut(focus = true) { list.current?.hidePopover(); if (focus) button.current?.focus() }
   function onKeyDown(e: KeyboardEvent) {
     const all = choices(), i = all.indexOf(document.activeElement as HTMLButtonElement)
@@ -40,7 +35,7 @@ export function Menu({ label, children, items }: MenuProps) {
     <>
       <button ref={button} type="button" className={children ? 'px-menu-btn' : 'px-icon-btn'} aria-label={children ? undefined : label} aria-haspopup="menu" aria-expanded={open} popoverTarget={id}>{children ?? <Icon name="more" />}{children && <Icon name="down" scale={1} />}</button>
       <div ref={list} id={id} popover="auto" role="menu" aria-label={label} className="px-menu" onKeyDown={onKeyDown}
-        onToggle={(e) => { const now = e.newState === 'open'; setOpen(now); if (now) place() }}>
+        onToggle={(e) => { const now = e.newState === 'open'; setOpen(now); if (now) { place(button.current!, list.current!, { align: 'end' }); choices()[0]?.focus() } }}>
         <p className="px-menu-title" aria-hidden>{label}</p>
         {items.map((it) => <button key={it.label} type="button" role="menuitem" tabIndex={-1} disabled={it.disabled} data-danger={it.danger || undefined} onClick={() => { shut(); it.onSelect() }}>{it.icon && <Icon name={it.icon} />}{it.label}</button>)}
       </div>

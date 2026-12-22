@@ -13,6 +13,8 @@ npx shadcn@latest add https://raw.githubusercontent.com/jamin-groot/Pixel-System
 
 This adds all of them to `components/pixel/`. For one component, swap `pixel-system` for its name, such as `button`.
 
+Not using TypeScript? Put `js/` before the name: `.../public/r/js/pixel-system.json` adds the same components as plain `.jsx` files.
+
 ## Run it
 
 ```bash

@@ -5,7 +5,7 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-export const site = { name: 'Pixel-System', version: '0.3.1', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
+export const site = { name: 'Pixel-System', version: '0.4', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
@@ -105,19 +105,19 @@ const listed: Doc[] = [
     use: ['Secondary actions on a row or a card.', 'Account options.'], not: ['The main action. Keep that visible.', 'Choosing a value. Use Select.'],
     usage: `import { Menu } ${from}\n\n<Menu label="Actions for order 1042" items={[\n  { label: 'Mark as sent', icon: 'check', onSelect: send },\n  { label: 'Cancel order', icon: 'trash', danger: true, onSelect: cancel },\n]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the menu. Include what it acts on.'], ['items', '{ label, icon?, onSelect, danger?, disabled? }[]', 'required', 'The actions.'], ['children', 'ReactNode', 'three dots', 'What the button shows.']],
-    a11y: ['Arrow keys, Home and End move through it. Escape closes it and returns focus. Typing a letter jumps to an item.', 'On phones it opens as a sheet from the bottom.', 'It opens above everything, so scrolling tables never cut it off.'], needs: ['menu.tsx', 'icon.tsx', 'icons.ts'] },
+    a11y: ['Arrow keys, Home and End move through it. Escape closes it and returns focus. Typing a letter jumps to an item.', 'On phones it opens as a sheet from the bottom.', 'It opens above everything, so scrolling tables never cut it off.'], needs: ['menu.tsx', 'place.ts', 'icon.tsx', 'icons.ts'] },
   { group: 'Actions', slug: 'segmented', title: 'Segmented', fresh: true, summary: 'A few choices in a row, with one of them filled in.',
     use: ['Date ranges and view options with two to four short choices.'], not: ['More than four choices. Use Select.', 'Switching whole panels. Use Tabs.'],
     usage: `import { Segmented } ${from}\n\n<Segmented label="Period" value={period} onValueChange={setPeriod}\n  options={[{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }]} />`, examples: [],
     props: [['label', 'string', 'required', 'Names the group for screen readers.'], ['options', '{ value, label }[]', 'required', 'Two to four.'], ['value', 'string', 'required', 'The chosen one.'], ['onValueChange', '(value) => void', 'required', 'Called with the new choice.']],
     a11y: ['A native radio group, so arrow keys work.'], needs: ['segmented.tsx', 'motion.ts'] },
   { group: 'Inputs', slug: 'input', title: 'Input', fresh: true, summary: 'A plain field with a clear label. Also comes as Textarea.',
-    use: ['Names, amounts, dates, searches and notes.'], not: ['Choosing from a known list. Use Select.'],
+    use: ['Names, amounts, searches and notes.'], not: ['Choosing from a known list. Use Select.', 'Dates. Use Date field.'],
     usage: `import { Input, Textarea } ${from}\n\n<Input label="Email" type="email" error="Add the part after the @." />\n<Input label="Search orders" hideLabel icon="search" type="search" />\n<Textarea label="Note" hint="Only your team sees this." />`, examples: [],
     props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['hideLabel', 'boolean', 'false', 'For search boxes and filters whose purpose is obvious.'], ['hint', 'ReactNode', '—', 'Help under the field.'], ['error', 'ReactNode', '—', 'What is wrong and how to fix it.'], ['icon', 'IconName', '—', 'Input only. Sits at the start.'], native('input')],
     a11y: ['Label, hint and error are all connected to the field.', 'Errors have an icon and words as well as colour.', 'Text is 16 px on touch screens, so phones do not zoom in.'], needs: ['input.tsx', 'icon.tsx', 'icons.ts'] },
   { group: 'Inputs', slug: 'select', title: 'Select', fresh: true, summary: 'The native list of choices, dressed to match.',
-    use: ['One choice from five or more.', 'Filters above a table.'], not: ['Two to four short choices. Use Segmented.', 'Actions. Use Menu.'],
+    use: ['One choice from five or more.', 'Filters above a table.'], not: ['Two to four short choices. Use Segmented.', 'Long lists people search. Use Combobox.', 'Actions. Use Menu.'],
     usage: `import { Select } ${from}\n\n<Select label="Status" options={[\n  { value: 'all', label: 'All' },\n  { value: 'sent', label: 'Sent' },\n]} />`, examples: [],
     props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['options', '{ value, label }[]', 'required', 'The choices.'], ['hideLabel', 'boolean', 'false', 'For filters.'], ['hint / error', 'ReactNode', '—', 'Same as Input.'], native('select')],
     a11y: ['Phones show their own picker.', 'Typing jumps to a choice, as people expect.'], needs: ['input.tsx', 'icon.tsx', 'icons.ts'] },
@@ -136,6 +136,36 @@ const listed: Doc[] = [
     usage: `import { Empty, Skeleton } ${from}\n\n<Empty title="No orders match" action={<Button size="xs" tone="paper">Clear filters</Button>}>\n  Try another name or status.\n</Empty>\n\n<Skeleton width={160} height={24} />`, examples: [],
     props: [['title', 'string', 'required', 'What is missing.'], ['children', 'ReactNode', '—', 'How to fill it.'], ['action', 'ReactNode', '—', 'One button that helps.'], ['sprite', 'SpriteName', "'ghost'", 'Who is waiting there.'], ['width / height', 'number | string', "'100%' / 16", 'Skeleton only.']],
     a11y: ['Skeletons are hidden from screen readers. Put aria-busy on their container.'], needs: ['notice.tsx', 'icon.tsx', 'icons.ts', 'sprite.tsx', 'sprites.ts'] },
+  { group: 'Actions', slug: 'popover', title: 'Popover', fresh: true, summary: 'A small panel beside its button, for a few controls that need no page of their own.',
+    use: ['Filters and view settings.', 'A little more detail about one thing.'], not: ['A plain list of actions. Use Menu.', 'Work that must be finished first. Use Dialog.'],
+    usage: `import { Popover } ${from}\n\n<Popover title="Filters" icon="filter" button="Filters">\n  {(close) => <FilterForm onDone={close} />}\n</Popover>`, examples: [],
+    props: [['title', 'string', 'required', 'Heads the panel.'], ['button', 'ReactNode', '—', 'What the button shows. Leave out for an icon alone.'], ['icon', 'IconName', '—', 'Sits at the start of the button.'], ['align', "'start' | 'end'", "'start'", 'Which edge of the button the panel lines up with.'], ['children', 'ReactNode | (close) => ReactNode', 'required', 'The content.']],
+    a11y: ['Focus moves to the first control inside, and returns to the button on Escape or close.', 'On touch screens focus starts on the panel, so the keyboard stays down.', 'On phones it opens as a sheet from the bottom.'], needs: ['popover.tsx', 'place.ts', 'icon.tsx', 'icons.ts'] },
+  { group: 'Inputs', slug: 'radio-group', title: 'Radio group', fresh: true, summary: 'One choice from a few, all of them in view.',
+    use: ['Two to six choices that need a line of explanation.', 'Choices people should compare before picking.'], not: ['Short view options. Use Segmented.', 'Long lists. Use Select or Combobox.'],
+    usage: `import { RadioGroup } ${from}\n\n<RadioGroup label="How will they get it?" value={way} onValueChange={setWay} options={[\n  { value: 'collect', label: 'Collect', hint: 'Ready in 15 minutes.' },\n  { value: 'deliver', label: 'Deliver' },\n]} />`, examples: [],
+    props: [['label', 'string', 'required', 'Asks the question.'], ['options', '{ value, label, hint?, disabled? }[]', 'required', 'The choices.'], ['value', 'string | null', 'required', 'The chosen one, or null for none yet.'], ['onValueChange', '(value) => void', 'required', 'Called with the new choice.'], ['hint / error', 'ReactNode', '—', 'Same as Input.'], ['name', 'string', '—', 'For sending with a form.'], ['required', 'boolean', 'false', 'One must be chosen before the form is sent.']],
+    a11y: ['Native radio buttons in a labelled group, so arrow keys work.', 'The whole row can be pressed.'], needs: ['radio-group.tsx', 'icon.tsx', 'icons.ts'] },
+  { group: 'Inputs', slug: 'combobox', title: 'Combobox', fresh: true, summary: 'A Select you can type in, for lists too long to scroll.',
+    use: ['Customers, products, countries and other long lists.'], not: ['Fewer than about ten choices. Use Select.', 'Free text. Use Input.'],
+    usage: `import { Combobox } ${from}\n\n<Combobox label="Customer" placeholder="Type a name"\n  options={customers.map((c) => ({ value: c.id, label: c.name, note: c.city }))}\n  value={customer} onValueChange={setCustomer} />`, examples: [],
+    props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['options', '{ value, label, note? }[]', 'required', 'Typing searches the label and the note. The first 100 matches are shown.'], ['value', 'string', 'required', 'The chosen one, or an empty string for none.'], ['onValueChange', '(value) => void', 'required', 'Called with the new choice, or an empty string when the field is cleared.'], ['placeholder', 'string', '—', 'What to type.'], ['empty', 'string', "'No match. Try fewer letters.'", 'Shown when nothing matches.'], ['hideLabel / hint / error', '', '—', 'Same as Input.'], ['name', 'string', '—', 'For sending with a form.'], ['disabled', 'boolean', 'false', 'Cannot be used.']],
+    a11y: ['Arrow keys move through the list, Enter picks and Escape puts back what was there.', 'The number of matches is announced while typing.', 'On phones the list stays with the field and above the keyboard.'], needs: ['combobox.tsx', 'place.ts', 'input.tsx', 'icon.tsx', 'icons.ts'] },
+  { group: 'Inputs', slug: 'date-field', title: 'Date field', fresh: true, summary: 'Type a date, or pick it from a calendar.',
+    use: ['Delivery days, bookings and deadlines.'], not: ['Birthdays far in the past, if typing alone will do. Use Input.', 'Ready-made periods, such as the last 30 days. Use Segmented.'],
+    usage: `import { DateField } ${from}\n\n<DateField label="Delivery day" value={day} onValueChange={setDay}\n  min="2026-12-07" max="2027-02-28" />`, examples: [],
+    props: [['label', 'string', 'required', 'Always needed, even when hidden.'], ['value', 'string', 'required', 'A day as 2026-12-24, or an empty string.'], ['onValueChange', '(value) => void', 'required', 'Called with the new day. While someone types, a half-written date is an empty string.'], ['min / max', 'string', '—', 'First and last day that can be chosen.'], ['locale', 'string', 'the reader’s own', 'Language of the calendar, such as en-GB.'], ['weekStart', 'number', 'from the language', '1 is Monday, 7 is Sunday.'], ['hideLabel / hint / error', '', '—', 'Same as Input.'], ['name / required / disabled', '', '—', 'Passed to the native field.']],
+    a11y: ['The field is a native date input, so it can be typed in the reader’s own order.', 'In the calendar, arrow keys move by day, Home and End by week, Page Up and Page Down by month, and with Shift by year.', 'Each day is read out in full, with its weekday.'], needs: ['date-field.tsx', 'place.ts', 'input.tsx', 'icon.tsx', 'icons.ts'] },
+  { group: 'Data', slug: 'accordion', title: 'Accordion', fresh: true, summary: 'Headings that open to show what is under them.',
+    use: ['Questions and answers.', 'Settings most people never need.'], not: ['Anything everyone needs to read. Leave it open on the page.', 'Switching between views. Use Tabs.'],
+    usage: `import { Accordion } ${from}\n\n<Accordion single items={[\n  { title: 'Who can give refunds?', content: 'Managers.' },\n  { title: 'When does an order close?', content: 'After 24 hours.' },\n]} />`, examples: [],
+    props: [['items', '{ title, content, open? }[]', 'required', 'Set open to start one open.'], ['single', 'boolean', 'false', 'Opening one closes the others.']],
+    a11y: ['Native details elements: Enter and Space open them, and they work before any script loads.', 'In browsers that support it, searching the page finds closed text and opens it.'], needs: ['accordion.tsx', 'icon.tsx', 'icons.ts'] },
+  { group: 'Feedback', slug: 'tooltip', title: 'Tooltip', fresh: true, summary: 'A few words that appear when a mouse rests on something.',
+    use: ['Naming an icon button.', 'A short reminder of what a control does.'], not: ['Anything people need. Touch screens do not show it.', 'Links, buttons or long text. Use Popover.'],
+    usage: `import { Button, Icon, Tooltip } ${from}\n\n<Tooltip text="Print receipt">\n  <Button size="sm" tone="paper" aria-label="Print receipt" icon={<Icon name="print" />} />\n</Tooltip>`, examples: [],
+    props: [['text', 'string', 'required', 'A few words.'], ['children', 'ReactElement', 'required', 'One button, link or field.']],
+    a11y: ['Shown on keyboard focus as well as hover, and read out as a description.', 'An icon button still needs its own aria-label.', 'It stays while the mouse is over it, and Escape puts it away.'], needs: ['tooltip.tsx', 'place.ts'] },
 ]
 export const groups = ['Get started', 'App', 'Data', 'Actions', 'Inputs', 'Feedback']
 export const docs = groups.flatMap((g) => listed.filter((d) => d.group === g))

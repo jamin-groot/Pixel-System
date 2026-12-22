@@ -16,7 +16,8 @@ export type InputProps = FieldProps & InputHTMLAttributes<HTMLInputElement> & { 
 export type TextareaProps = FieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>
 export type SelectProps = FieldProps & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children'> & { options: { value: string; label: string }[] }
 
-function Field({ id, label, hideLabel, hint, error, icon, end, children }: FieldProps & { id: string; icon?: IconName; end?: ReactNode; children: ReactNode }) {
+/** The label, box, hint and error every field shares. */
+export function Field({ id, label, hideLabel, hint, error, icon, end, children }: FieldProps & { id: string; icon?: IconName; end?: ReactNode; children: ReactNode }) {
   return (
     <div className="px-field" data-error={error ? '' : undefined} data-icon={icon ? '' : undefined}>
       <label htmlFor={id} className={hideLabel ? 'px-hidden' : undefined}>{label}</label>
@@ -25,7 +26,7 @@ function Field({ id, label, hideLabel, hint, error, icon, end, children }: Field
     </div>
   )
 }
-const wire = (id: string, p: FieldProps) => ({ id, 'aria-invalid': p.error ? true : undefined, 'aria-describedby': p.error || p.hint ? `${id}n` : undefined })
+export const wire = (id: string, p: FieldProps) => ({ id, 'aria-invalid': p.error ? true : undefined, 'aria-describedby': p.error || p.hint ? `${id}n` : undefined })
 
 export function Input({ label, hideLabel, hint, error, icon, id, className = '', ...rest }: InputProps) {
   const auto = useId(), use = id ?? auto, f = { label, hideLabel, hint, error }

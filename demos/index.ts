@@ -25,6 +25,13 @@ import select from './select'
 import dialog from './dialog'
 import alert from './alert'
 import empty from './empty'
+import tooltip from './tooltip'
+import popover from './popover'
+import accordion from './accordion'
+import radioGroup from './radio-group'
+import combobox from './combobox'
+import dateField from './date-field'
 
 export const demos: Record<string, ComponentType> = { button, 'button-props': buttonProps, 'button-async': buttonAsync, checkbox, switch: switchDemo, slider, progress, hearts, tabs, toast,
-  'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty }
+  'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty,
+  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField }
