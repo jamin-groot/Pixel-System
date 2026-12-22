@@ -36,7 +36,21 @@ import dateRange from './date-range'
 import iconStates from './icon-states'
 import motion from './motion'
 import screen from './screen'
+import bot from './bot'
+import thinking from './thinking'
+import thinkingStates from './thinking-states'
+import message from './message'
+import messageActions from './message-actions'
+import composer from './composer'
+import toolCall from './tool-call'
+import decisions from './decisions'
+import beam from './beam'
+import voice from './voice'
+import voiceMic from './voice-mic'
+import pixelImage from './pixel-image'
+import chat from './chat'
 
 export const demos: Record<string, ComponentType> = { button, 'button-props': buttonProps, 'button-async': buttonAsync, checkbox, switch: switchDemo, slider, progress, hearts, tabs, toast,
   'app-shell': appShell, card, stat, 'line-chart': lineChart, 'line-chart-one': lineChartOne, 'bar-chart': barChart, table, badge, avatar, menu, segmented, input, select, dialog, alert, empty,
-  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange, 'icon-states': iconStates, 'sprite-states': spriteStates, motion, screen }
+  tooltip, popover, accordion, 'radio-group': radioGroup, combobox, 'date-field': dateField, 'date-range': dateRange, 'icon-states': iconStates, 'sprite-states': spriteStates, motion, screen,
+  bot, thinking, 'thinking-states': thinkingStates, message, 'message-actions': messageActions, composer, 'tool-call': toolCall, decisions, beam, voice, 'voice-mic': voiceMic, 'pixel-image': pixelImage, chat }

@@ -92,8 +92,8 @@ export function Footer() {
       <div className="frame foot-in">
         <div><Brand /><p>Pixel-art React components for dashboards and apps.</p></div>
         {list('Docs', of('Get started'))}
-        {list('App and data', of('App', 'Data', 'Feedback'))}
-        {list('Controls', of('Actions', 'Inputs'))}
+        {list('AI and app', of('AI', 'App', 'Feedback'))}
+        {list('Data and controls', of('Data', 'Actions', 'Inputs'))}
       </div>
       <div className="foot-end"><div className="frame"><span>Copy it, change it, keep it.</span><code>React · CSS · nothing else</code></div></div>
     </footer>

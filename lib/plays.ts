@@ -43,4 +43,19 @@ export const plays: Record<string, Play> = {
   tabs: { run: async (h) => { for (const t of ['Tools', 'Junk', 'Food']) { await h.tap('[role=tab]', t); await h.wait(600) } } },
   toast: { run: async (h) => { await h.tap('button'); await h.wait(1600); await h.tap('[aria-label=Dismiss]'); await h.wait(500) } },
   tooltip: { run: async (h) => { for (const n of [0, 1, 2]) { await h.to('.px-tip-by > button', n); await h.wait(1500) } h.leave(); await h.wait(400) } },
+  bot: { room: [400, 460], run: async (h) => { for (const s of ['Working', 'Happy', 'Sleeping', 'Idle']) { await h.tap('label', s); await h.wait(2000) } } },
+  thinking: { run: async (h) => { await h.wait(7600); await h.tap('button', 'Ask again'); await h.wait(1500) } },
+  'thinking-states': { run: async (h) => { await h.wait(5000) } },
+  message: { run: async (h) => { await h.wait(6000) } },
+  'message-actions': { room: [400, 460], run: async (h) => {
+    await h.tap('button', 'Answer again'); await h.wait(1500); await h.tap('button', 'Earlier answer'); await h.wait(500); await h.tap('button', 'Read aloud'); await h.wait(1400); await h.tap('button', 'Read aloud')
+    await h.tap('button', 'Bad answer'); await h.wait(400); await h.tap('.px-pickable', 'Too long'); await h.tap('button', 'Send'); await h.wait(1900); await h.tap('button', 'Good answer'); await h.wait(700) } },
+  composer: { run: async (h) => { await h.tap('button', 'Speak'); await h.wait(2000); await h.tap('button', 'Speak'); await h.type('textarea', 0, 'Plan the shifts for Friday'); await h.tap('button', 'Send'); await h.wait(3400); await h.tap('button', 'Stop'); await h.wait(500) } },
+  'tool-call': { room: [460, 560], top: true, run: async (h) => { await h.wait(3800); await h.tap('.px-call-top', 'search_orders'); await h.wait(1600); await h.tap('.px-call-top', 'search_orders'); await h.tap('button', 'Try again'); await h.wait(2400) } },
+  decisions: { room: [470, 520], top: true, run: async (h) => { await h.wait(500); await h.tap('.px-btn', 'Put it live'); await h.wait(1800); await h.tap('.px-btn', 'Let it end'); await h.wait(1800); await h.tap('.px-btn', 'Keep them'); await h.wait(2200) } },
+  beam: { run: async (h) => { await h.wait(2600); await h.tap('label', 'Breathe'); await h.wait(2600); await h.tap('label', 'Line'); await h.wait(2800); await h.tap('.px-btn', 'Stop'); await h.wait(800); await h.tap('.px-btn', 'Start'); await h.wait(700) } },
+  voice: { run: async (h) => { await h.wait(800); await h.tap('button'); await h.wait(4200); await h.tap('button'); await h.wait(1000) } },
+  'voice-mic': { run: async (h) => { await h.to('button'); await h.wait(3000) } }, // never pressed for you: it would ask for the microphone
+  'pixel-image': { room: [400, 420], run: async (h) => { await h.wait(4800); await h.tap('button', 'Make another'); await h.wait(4400) } },
+  chat: { room: [520, 580], run: async (h) => { await h.type('textarea', 0, 'Which night was busiest?'); await h.tap('button', 'Send'); await h.wait(5200); await h.tap('.px-calls-top'); await h.wait(1600) } },
 }

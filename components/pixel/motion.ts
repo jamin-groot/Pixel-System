@@ -32,3 +32,18 @@ export function useMarker(box: RefObject<HTMLElement | null>, now: string) {
     return () => watch.disconnect()
   }, [box, now])
 }
+
+/** Counts milliseconds while running, and keeps the last count when it stops. Null until it has begun. */
+export function useClock(running: boolean, since?: number) {
+  const [ms, setMs] = useState<number | null>(null)
+  useEffect(() => {
+    if (!running) return
+    const from = since ?? Date.now(), tick = () => setMs(Math.max(0, Date.now() - from))
+    tick()
+    const id = setInterval(tick, 100)
+    return () => { tick(); clearInterval(id) }
+  }, [running, since])
+  return ms
+}
+/** 0.8s, 12s, 1m 04s */
+export const clock = (ms: number) => (ms < 9950 ? `${(ms / 1000).toFixed(1)}s` : ms < 60000 ? `${Math.floor(ms / 1000)}s` : `${Math.floor(ms / 60000)}m ${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}s`)

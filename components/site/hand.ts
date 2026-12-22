@@ -42,7 +42,7 @@ export function makeHand(root: HTMLElement, cursor: HTMLElement, live: () => boo
     await wait(420)
   }
   function set(el: HTMLElement, value: string) {
-    const proto = el instanceof HTMLSelectElement ? HTMLSelectElement : HTMLInputElement
+    const proto = el instanceof HTMLSelectElement ? HTMLSelectElement : el instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement
     Object.getOwnPropertyDescriptor(proto.prototype, 'value')!.set!.call(el, value)
     el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }))
   }
