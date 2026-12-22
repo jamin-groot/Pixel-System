@@ -1,0 +1,14 @@
+{
+  "name": "pixel-system",
+  "version": "0.8.0",
+  "description": "Adds Pixel-System components to your React project, as code you own.",
+  "keywords": ["react", "components", "design-system", "pixel-art", "ui"],
+  "homepage": "https://pixel-system-rosy.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/jamin-groot/Pixel-System.git", "directory": "cli" },
+  "license": "MIT",
+  "type": "module",
+  "bin": { "pixel-system": "index.mjs" },
+  "files": ["index.mjs", "parts.json"],
+  "engines": { "node": ">=18" },
+  "scripts": { "prepack": "cd .. && npm run registry" }
+}

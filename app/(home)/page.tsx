@@ -5,6 +5,7 @@ import { Code } from '@/components/site/demo'
 import { Install } from '@/components/site/install'
 import { FrameworkRow } from '@/components/site/marks'
 import { PlayButton, Stage } from '@/components/site/stage'
+import { Visits } from '@/components/site/visits'
 import { Walk } from '@/components/site/walk'
 import { docs, href } from '@/lib/docs'
 import './home.css'
@@ -52,10 +53,11 @@ export default function Home() {
         <section className="band get" aria-labelledby="get"><div className="frame">
           <h2 id="get">One command, then it&rsquo;s yours</h2>
           <p>It copies the files into <code>components/pixel</code>. Nothing to configure.</p>
-          <div className="get-in"><div><Install name="pixel-system" /><p className="under-cmd">Working with an AI agent? <Link href="/docs/ai">Give it these docs</Link></p></div><Code name="today.tsx" code={sample} /></div>
+          <div className="get-in"><div><Install name="--all" /><p className="under-cmd">Working with an AI agent? <Link href="/docs/ai">Give it these docs</Link></p></div><Code name="today.tsx" code={sample} /></div>
         </div></section>
       </main>
       <Footer />
+      <Visits />
     </div>
   )
 }

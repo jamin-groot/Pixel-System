@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Icon } from '@/components/pixel'
+import { Accordion, Icon } from '@/components/pixel'
 import { Copy } from '@/components/site/copy'
 import { Code, Demo } from '@/components/site/demo'
 import { Install } from '@/components/site/install'
@@ -23,13 +23,13 @@ export default async function ComponentPage({ params }: Props) {
   const toc: [string, string][] = [['installation', 'Installation'], ['usage', 'Usage'], ...(d.examples.length ? [['examples', 'Examples'] as [string, string]] : []), ['props', 'API reference'], ['accessibility', 'Accessibility']]
   return (
     <Page slug={d.slug} title={d.title} summary={d.summary} toc={toc}
-      actions={<><Copy text={markdown(d, demoSource)}>Copy page</Copy><a className="chip step" href={`/md/${d.slug}.md`}><Icon name="edit" scale={1} />Markdown</a></>}>
+      actions={<><Copy text={markdown(d, demoSource)}>Copy page</Copy><a className="px-btn" data-tone="paper" data-size="xs" href={`/md/${d.slug}.md`}><span className="px-btn-face"><Icon name="edit" scale={1} />Markdown</span></a></>}>
       <Demo name={d.slug} code={demoSource(d.slug)} tall wide={d.wide} />
       <div className="fit step"><div><h2>Use it for</h2><ul>{d.use.map((x) => <li key={x}><Icon name="check" scale={1} />{x}</li>)}</ul></div><div><h2>Not for</h2><ul>{d.not.map((x) => <li key={x}><Icon name="close" scale={1} />{x}</li>)}</ul></div></div>
       <section id="installation"><h2>Installation</h2>
         <Install name={d.slug} />
         <p>This adds the files below to <code>components/pixel/</code>. Then import <code>pixel.css</code> once near the root, as <a href="/docs/installation">Installation</a> shows. You can also copy them by hand.</p>
-        <div className="files">{d.needs.map((f) => <details key={f}><summary>{f}</summary><Code name={f} code={pixelSource(f)} /></details>)}</div>
+        <div className="files"><Accordion items={d.needs.map((f) => ({ title: f, content: <Code name={f} code={pixelSource(f)} /> }))} /></div>
       </section>
       <section id="usage"><h2>Usage</h2><Code name="app.tsx" code={d.usage} /></section>
       {d.examples.length > 0 && <section id="examples"><h2>Examples</h2>{d.examples.map((e) => { return <div key={e.demo}><h3>{e.title}</h3><p>{e.text}</p><Demo name={e.demo} code={demoSource(e.demo)} wide={d.wide} /></div> })}</section>}

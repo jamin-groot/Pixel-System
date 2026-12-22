@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Visits } from '@/components/site/visits'
 import { Footer, Header, Nav, WhatsNew } from '@/components/site/chrome'
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -8,6 +9,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Header />
       <div className="shell"><aside className="side"><Nav /><WhatsNew /></aside>{children}</div>
       <Footer />
+      <Visits />
     </div>
   )
 }

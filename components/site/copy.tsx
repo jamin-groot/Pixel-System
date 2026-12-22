@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { Icon } from '@/components/pixel'
+import { Button, Icon } from '@/components/pixel'
 
 export function Copy({ text, children, bare }: { text: string; children?: string; bare?: boolean }) {
   const [said, setSaid] = useState('')
@@ -8,9 +8,7 @@ export function Copy({ text, children, bare }: { text: string; children?: string
     try { await navigator.clipboard.writeText(text); setSaid('Copied') } catch { setSaid('Copy blocked') }
     setTimeout(() => setSaid(''), 1600)
   }
-  return (
-    <button type="button" className={bare ? 'px-icon-btn' : 'chip step'} onClick={copy} aria-label={bare ? 'Copy code' : undefined}>
-      <Icon name={said === 'Copied' ? 'check' : said ? 'close' : 'copy'} scale={bare ? 2 : 1} />{bare ? <span className="px-hidden" aria-live="polite">{said}</span> : <span aria-live="polite">{said || children}</span>}
-    </button>
-  )
+  const mark = <Icon name={said === 'Copied' ? 'check' : said ? 'close' : 'copy'} scale={bare ? 2 : 1} />
+  if (bare) return <button type="button" className="px-icon-btn" onClick={copy} aria-label="Copy code">{mark}<span className="px-hidden" aria-live="polite">{said}</span></button>
+  return <Button tone="paper" size="xs" icon={mark} onClick={copy}><span aria-live="polite">{said || children}</span></Button>
 }

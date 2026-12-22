@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { Icon, Sprite } from '@/components/pixel'
+import { Badge, Icon, Sprite } from '@/components/pixel'
 import { Frameworks, GitHubLogo } from './marks'
 import { groups, href, pages, site } from '@/lib/docs'
 
@@ -29,7 +29,7 @@ export function Nav({ onPick }: { onPick?: () => void }) {
       {groups.map((group) => (
         <div key={group}>
           <h2>{group}</h2>
-          <ul>{pages.filter((p) => p.group === group).map((p) => <li key={p.slug}><Link href={href(p.slug)} onClick={onPick} aria-current={path === href(p.slug) ? 'page' : undefined}><span>{p.title}</span>{p.fresh && <em>New</em>}</Link></li>)}</ul>
+          <ul>{pages.filter((p) => p.group === group).map((p) => <li key={p.slug}><Link href={href(p.slug)} onClick={onPick} aria-current={path === href(p.slug) ? 'page' : undefined}><span>{p.title}</span>{p.fresh && <Badge tone="info">New</Badge>}</Link></li>)}</ul>
         </div>
       ))}
     </nav>
@@ -95,7 +95,7 @@ export function Footer() {
         {list('AI and app', of('AI', 'App', 'Feedback'))}
         {list('Data and controls', of('Data', 'Actions', 'Inputs'))}
       </div>
-      <div className="foot-end"><div className="frame"><span>Copy it, change it, keep it.</span><code>React · CSS · nothing else</code></div></div>
+      <div className="foot-end"><div className="frame"><span><a href={`${repo}/blob/main/LICENSE`}>MIT licensed</a>. Started by <a className="who" href="https://github.com/jamin-groot">jamin-groot</a></span><code>React · CSS · Pixels</code></div></div>
     </footer>
   )
 }

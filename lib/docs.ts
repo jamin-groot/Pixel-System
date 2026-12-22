@@ -5,7 +5,7 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-export const site = { name: 'Pixel-System', version: '0.8', registry: 'https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r', tagline: 'Quiet pages, loud pixels.' }
+export const site = { name: 'Pixel-System', version: '0.8', home: 'https://pixel-system-rosy.vercel.app', repo: 'https://github.com/jamin-groot/Pixel-System', tagline: 'Quiet pages, loud pixels.' }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
@@ -294,5 +294,5 @@ export const href = (slug: string) => (slug ? `/docs/${slug}` : '/docs')
 
 export function markdown(d: Doc, demo: (name: string) => string) {
   const list = (a: string[]) => a.map((x) => `- ${x}`).join('\n')
-  return `# ${d.title}\n\n${d.summary}\n\n## Use it for\n\n${list(d.use)}\n\n## Not for\n\n${list(d.not)}\n\n## Files\n\n\`\`\`bash\nnpx shadcn@latest add ${site.registry}/${d.slug}.json\n\`\`\`\n\nOr copy into components/pixel/, along with pixel.css: ${d.needs.join(', ')}\n\n## Usage\n\n\`\`\`tsx\n${d.usage}\n\`\`\`\n${d.examples.map((e) => `\n## Example: ${e.title}\n\n${e.text}\n\n\`\`\`tsx\n${demo(e.demo)}\`\`\`\n`).join('')}\n## Props\n\n| Prop | Type | Default | About |\n| --- | --- | --- | --- |\n${d.props.map((p) => `| ${p.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}\n\n## Accessibility\n\n${list(d.a11y)}\n`
+  return `# ${d.title}\n\n${d.summary}\n\n## Use it for\n\n${list(d.use)}\n\n## Not for\n\n${list(d.not)}\n\n## Files\n\n\`\`\`bash\nnpx pixel-system add ${d.slug}\n\`\`\`\n\nOr copy into components/pixel/, along with pixel.css: ${d.needs.join(', ')}\n\n## Usage\n\n\`\`\`tsx\n${d.usage}\n\`\`\`\n${d.examples.map((e) => `\n## Example: ${e.title}\n\n${e.text}\n\n\`\`\`tsx\n${demo(e.demo)}\`\`\`\n`).join('')}\n## Props\n\n| Prop | Type | Default | About |\n| --- | --- | --- | --- |\n${d.props.map((p) => `| ${p.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}\n\n## Accessibility\n\n${list(d.a11y)}\n`
 }

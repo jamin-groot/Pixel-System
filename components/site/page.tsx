@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Icon } from '@/components/pixel'
+import { Badge, Icon } from '@/components/pixel'
 import { href, pages } from '@/lib/docs'
 import { Toc } from './chrome'
 
@@ -13,9 +13,9 @@ export function Page({ slug, title, summary, toc, actions, children }: { slug: s
         <article>
           <header className="head">
             <div className="kick"><code>{pages[i].group}</code>
-              {prev && <Link href={href(prev.slug)} className="chip step" aria-label={`Previous: ${prev.title}`}><Icon name="left" scale={1} /></Link>}
-              {next && <Link href={href(next.slug)} className="chip step" aria-label={`Next: ${next.title}`}><Icon name="right" scale={1} /></Link>}</div>
-            <h1>{title}{pages[i].fresh && <em>New</em>}</h1><p className="lead">{summary}</p>{actions && <div className="chips">{actions}</div>}
+              {prev && <Link href={href(prev.slug)} className="px-btn" data-tone="paper" data-size="xs" data-square aria-label={`Previous: ${prev.title}`}><span className="px-btn-face"><Icon name="left" scale={1} /></span></Link>}
+              {next && <Link href={href(next.slug)} className="px-btn" data-tone="paper" data-size="xs" data-square aria-label={`Next: ${next.title}`}><span className="px-btn-face"><Icon name="right" scale={1} /></span></Link>}</div>
+            <h1>{title}{pages[i].fresh && <Badge tone="info">New</Badge>}</h1><p className="lead">{summary}</p>{actions && <div className="chips">{actions}</div>}
           </header>
           {children}
         </article>

@@ -1,4 +1,5 @@
-/* Pixel-System: tokens first, then one block per component. Import once, near the root. */
+/* Pixel-System, copyright 2026 Jamin Groot, MIT licence: github.com/jamin-groot/Pixel-System */
+/* tokens first, then one block per component. Import once, near the root. */
 :root {
   color-scheme: light;
   --px: 4px; /* one interface pixel: the size of one corner step */

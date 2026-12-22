@@ -8,12 +8,12 @@ Quiet pages, loud pixels. Pixel-art React components for building dashboards and
 ## Install the components
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/jamin-groot/Pixel-System/main/public/r/pixel-system.json
+npx pixel-system add --all
 ```
 
-This adds all of them to `components/pixel/`. For one component, swap `pixel-system` for its name, such as `button`.
+This copies all of them into `components/pixel/`, as TypeScript or JavaScript to match your project. For a few, name them: `npx pixel-system add button dialog`. Later, `npx pixel-system@latest update` brings them up to date and keeps files you have changed.
 
-Not using TypeScript? Put `js/` before the name: `.../public/r/js/pixel-system.json` adds the same components as plain `.jsx` files.
+The command lives in `cli/`. See [its README](cli/README.md) for the options.
 
 ## Run it
 
@@ -28,4 +28,14 @@ npm run build   # static site in out/
 1. Write it in `components/pixel/` and export it from `index.ts`.
 2. Add a demo in `demos/` and register it in `demos/index.ts`.
 3. Describe it in `lib/docs.ts`. The page, navigation, Markdown and `llms.txt` follow from that.
-4. Run `npm run registry` and commit `public/r/`, which the install command reads.
+4. Run `npm run test:cli`, which checks the install command.
+
+## Release
+
+1. Set the version in `lib/docs.ts` and `cli/package.json`, and add it to the changelog.
+2. Run `npm publish ./cli`. It gathers the components first.
+3. Push, and publish the site.
+
+## Licence
+
+[MIT](LICENSE). Use it in anything, including paid work, and keep the copyright notice. The fonts and other projects' logos have their own licences.
