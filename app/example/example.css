@@ -6,5 +6,5 @@
 .ex-charts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 16px; }
 .ex-form { display: grid; gap: 16px; max-width: 560px; } .ex-fields { display: grid; gap: 20px; }
 .ex-who { display: flex; align-items: center; gap: 12px; } .ex-who small { display: block; color: var(--px-muted); font-size: 12px; }
-@media (max-width: 640px) { .ex-filters .px-field, .ex-filters .px-field + .px-field { flex: 1 1 140px; } }
+@media (max-width: 640px) { .ex-filters .px-field, .ex-filters .px-field + .px-field { flex: 1 1 140px; } .ex-filters[data-period] .px-field { flex-basis: 100%; } }
 @media (max-width: 1080px) { .ex-charts { grid-template-columns: minmax(0, 1fr); } }

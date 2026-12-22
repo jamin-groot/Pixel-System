@@ -83,7 +83,7 @@ function Overview({ orders, columns, onAll }: { orders: Order[]; columns: Column
   const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => { const d = now.filter((x) => x.weekday === (i + 1) % 7); return { label, values: [Math.round(sum(d.map((x) => x.orders)) / (d.length || 1))] } })
   return (
     <>
-      <div className="ex-filters"><DateRange label="Period" hideLabel value={period} onValueChange={(r) => setPeriod(r ?? { from: min, to: max })} min={min} max={max} today={max} locale="en-GB" /><span>Sample data, up to 21 December.</span></div>
+      <div className="ex-filters" data-period><DateRange label="Period" hideLabel value={period} onValueChange={(r) => setPeriod(r ?? { from: min, to: max })} min={min} max={max} today={max} locale="en-GB" /><span>Sample data, up to 21 December.</span></div>
       <div className="ex-stats">
         <Card><Stat label="Revenue" value={pounds(total)} change={change(total, oldTotal)} versus={versus} trend={trend(money)} /></Card>
         <Card><Stat label="Orders" value={count.toLocaleString('en-GB')} change={change(count, oldCount)} versus={versus} trend={trend((d) => d.orders)} /></Card>

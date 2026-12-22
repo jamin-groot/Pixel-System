@@ -78,3 +78,5 @@ section > p + ul:not([class]) { margin-top: 12px; }
 section > h2 + div > h3 { margin-top: 0; }
 .sizes + p, .demo + ul:not([class]) { margin-top: 16px !important; }
 @media (max-width: 640px) { .demo-bar:has(.play-btn) > code { visibility: hidden; width: 0; overflow: hidden; white-space: nowrap; } .demo-bar [aria-pressed] { padding: 0 8px; } .demo-bar { gap: 4px; } .code .demo-bar > code { margin-left: 8px; } }
+/* The smallest phones, 320px wide. */
+@media (max-width: 350px) { .demo-bar { gap: 0; padding: 0; } .demo-bar [aria-pressed] { padding: 0 4px; } }
