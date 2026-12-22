@@ -7,7 +7,7 @@ import { FrameworkRow } from '@/components/site/marks'
 import { PlayButton, Stage } from '@/components/site/stage'
 import { Visits } from '@/components/site/visits'
 import { Walk } from '@/components/site/walk'
-import { docs, href } from '@/lib/docs'
+import { docs, href, site } from '@/lib/docs'
 import './home.css'
 
 const facts: [SpriteName, string, string, string][] = [
@@ -51,8 +51,8 @@ export default function Home() {
           <ul>{facts.map(([sprite, big, what, why]) => <li key={what}><Sprite name={sprite} scale={4} /><h3><b>{big}</b>{what}</h3><p>{why}</p></li>)}</ul>
         </div></section>
         <section className="band get" aria-labelledby="get"><div className="frame">
-          <h2 id="get">One command, then it&rsquo;s yours</h2>
-          <p>It copies the files into <code>components/pixel</code>. Nothing to configure.</p>
+          <h2 id="get">{site.onNpm ? 'One command' : 'Copy it in'}, then it&rsquo;s yours</h2>
+          {site.onNpm ? <p>It copies the files into <code>components/pixel</code>. Nothing to configure.</p> : <p>The files go into <code>components/pixel</code>. Soon one command will do it for you.</p>}
           <div className="get-in"><div><Install name="--all" /><p className="under-cmd">Working with an AI agent? <Link href="/docs/ai">Give it these docs</Link></p></div><Code name="today.tsx" code={sample} /></div>
         </div></section>
       </main>

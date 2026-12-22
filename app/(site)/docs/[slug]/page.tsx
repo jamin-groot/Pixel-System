@@ -5,7 +5,7 @@ import { Copy } from '@/components/site/copy'
 import { Code, Demo } from '@/components/site/demo'
 import { Install } from '@/components/site/install'
 import { Page } from '@/components/site/page'
-import { docs, markdown } from '@/lib/docs'
+import { docs, markdown, site } from '@/lib/docs'
 import { demoSource, pixelSource } from '@/lib/source'
 
 export const dynamicParams = false
@@ -28,7 +28,7 @@ export default async function ComponentPage({ params }: Props) {
       <div className="fit step"><div><h2>Use it for</h2><ul>{d.use.map((x) => <li key={x}><Icon name="check" scale={1} />{x}</li>)}</ul></div><div><h2>Not for</h2><ul>{d.not.map((x) => <li key={x}><Icon name="close" scale={1} />{x}</li>)}</ul></div></div>
       <section id="installation"><h2>Installation</h2>
         <Install name={d.slug} />
-        <p>This adds the files below to <code>components/pixel/</code>. Then import <code>pixel.css</code> once near the root, as <a href="/docs/installation">Installation</a> shows. You can also copy them by hand.</p>
+        <p>{site.onNpm ? 'This adds' : 'Copy'} the files below to <code>components/pixel/</code>. Then import <code>pixel.css</code> once near the root, as <a href="/docs/installation">Installation</a> shows.{site.onNpm && ' You can also copy them by hand.'}</p>
         <div className="files"><Accordion items={d.needs.map((f) => ({ title: f, content: <Code name={f} code={pixelSource(f)} /> }))} /></div>
       </section>
       <section id="usage"><h2>Usage</h2><Code name="app.tsx" code={d.usage} /></section>

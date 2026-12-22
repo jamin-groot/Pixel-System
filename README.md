@@ -7,6 +7,8 @@ Quiet pages, loud pixels. Pixel-art React components for building dashboards and
 
 ## Install the components
 
+Copy `components/pixel/` into your project. The command below is **coming soon** and does not work yet.
+
 ```bash
 npx pixel-system add --all
 ```
@@ -33,7 +35,7 @@ npm run build   # static site in out/
 ## Release
 
 1. Set the version in `lib/docs.ts` and `cli/package.json`, and add it to the changelog.
-2. Run `npm publish ./cli`. It gathers the components first.
+2. Run `npm publish ./cli`. It gathers the components first. After the first one, set `onNpm` to `true` in `lib/docs.ts`, or the site keeps saying Coming soon.
 3. Push, and publish the site.
 
 ## Licence
