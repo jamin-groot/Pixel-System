@@ -5,8 +5,8 @@ export type Doc = {
   examples: { title: string; demo: string; text: string }[]; props: Prop[]; a11y: string[]; needs: string[]
 }
 
-/** onNpm: set to true once the package is published. Until then the install command says Coming soon everywhere. */
-export const site = { name: 'Pixel-System', version: '0.8', home: 'https://pixel-system-rosy.vercel.app', repo: 'https://github.com/jamin-groot/Pixel-System', tagline: 'Quiet pages, loud pixels.', onNpm: false as boolean }
+/** onNpm: whether the package can be installed. When false, the install command says Coming soon everywhere. */
+export const site = { name: 'Pixel-System', version: '0.8', home: 'https://pixel-system-rosy.vercel.app', repo: 'https://github.com/jamin-groot/Pixel-System', tagline: 'Quiet pages, loud pixels.', onNpm: true as boolean }
 
 const from = "from '@/components/pixel'"
 const native = (el: string): Prop => ['…rest', `${el} attributes`, '—', `Anything else is passed to the native ${el}.`]
